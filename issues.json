@@ -1,48 +1,55 @@
 {
  "updated": "2026-12-24",
- "summary": "금리와 ETF 자금은 부담이고, 네트워크 사용은 늘고 있습니다.",
+ "summary": "금리 부담과 엇갈리는 ETF 자금 속에, 1월 26일 목표인 업그레이드와 양자 보안 대응이 관심사입니다.",
  "items": [
   {
    "tag": "악재",
-   "title": "미국 금리 인상",
-   "text": "12월 9일 기준금리를 4.00~4.25%로 올렸고, 2027년에도 두 차례 더 올릴 것으로 예상합니다. 금리가 높으면 코인 같은 위험자산에 돈이 덜 들어옵니다.",
-   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-   "src": "CNBC"
+   "title": "미국 금리 추가 인상 가능성",
+   "text": "12월 9일 기준금리를 4.00~4.25%로 올렸습니다. 12월 23일 나온 11월 근원 물가(PCE)는 1년 전보다 3.4% 올라 10월(3.3%)보다 높아졌고, 1월 27일 회의에서 또 올릴 가능성이 남아 있습니다. 금리가 높으면 코인 같은 위험자산에 돈이 덜 들어옵니다.",
+   "url": "https://www.cryptotimes.io/2026/12/23/us-pce-inflation-holds-at-3-8-as-core-inflation-rises-to-3-4/",
+   "src": "Crypto Times"
   },
   {
    "tag": "악재",
    "title": "미국 코인법(CLARITY) 상원에서 막힘",
-   "text": "하원은 통과했지만 9월 15일 상원 절차 투표에서 49 대 50으로 막혔습니다(60표 필요). 2027년 1월 3일 회기가 끝나면 폐기되어 다시 발의해야 합니다.",
-   "url": "https://www.coinperps.com/learn/what-is-the-clarity-act",
-   "src": "CoinPerps"
+   "text": "하원은 통과했지만 9월 15일 상원 절차 투표에서 49 대 50으로 막혔습니다(60표 필요). 2027년 1월 3일 회기가 끝나면 폐기되어 다시 발의해야 합니다. 12월 1일 일부 민주당 하원의원이 새 의회에서 다시 논의할 수 있다고 말했습니다.",
+   "url": "https://www.meritalk.com/articles/house-democrats-see-path-to-reviving-clarity-act-in-2027/",
+   "src": "MeriTalk"
   },
   {
    "tag": "악재",
    "title": "양자컴퓨터 보안 우려",
-   "text": "12월 초 암호 교체 권고가 나온 뒤 급락해 5일에 이번 하락의 저점을 찍었습니다. 이더리움 재단이 대응 업그레이드를 준비하고 있습니다.",
-   "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317",
-   "src": "FXStreet"
+   "text": "이더리움 재단은 12월 8일 양자컴퓨터와 AI 공격 방어를 최우선 과제로 정했습니다. 2027년 3월 말까지 지갑을 보호하는 업그레이드를 하자는 목표지만, 아직 합의된 일정은 아닙니다.",
+   "url": "https://www.coindesk.com/tech/2026/12/09/ethereum-foundation-enters-war-mode-to-protect-network-against-quantum-and-ai-attacks",
+   "src": "CoinDesk"
   },
   {
    "tag": "관찰",
    "title": "이더리움 ETF 자금",
-   "text": "11주 연속 빠져나가다가 12월 18일 주간에 4,780만 달러가 들어왔습니다. 11월 한 달 유출이 약 14.9억 달러라 아직 작은 규모이고, 이어지는지가 중요합니다.",
-   "url": "https://blockscholesresearch.substack.com/p/altcoins-analytics-21st-december",
-   "src": "Block Scholes"
+   "text": "12월 22일 3,250만 달러가 빠져나가 3거래일 연속 유입(합계 1억 1,880만 달러)이 끝났습니다. 앞서 12월 18일 주간에는 11주 연속 유출을 멈추고 4,780만 달러가 들어왔습니다. 유입이 다시 이어지는지가 중요합니다.",
+   "url": "https://thecryptobasic.com/2026/12/23/bitcoin-and-ethereum-etfs-lose-109-8-million-as-ethereums-three-day-inflow-streak-ends/",
+   "src": "The Crypto Basic"
   },
   {
    "tag": "관찰",
-   "title": "스테이킹 물량",
-   "text": "전체의 약 36%가 묶여 있어 시장에 풀린 물량이 줄었습니다. 반면 12월 15일 기준 약 145만 ETH가 인출을 기다려, 풀리면 매도 물량이 될 수 있습니다.",
-   "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317",
-   "src": "FXStreet"
+   "title": "스테이킹 인출 대기",
+   "text": "12월 24일 기준 약 128만 ETH가 스테이킹 종료를 기다립니다. 16일의 약 152만 ETH보다 줄었지만, 풀리면 일부가 매도 물량이 될 수 있습니다. 따로 집계되는 '통합 대기' 약 153만 ETH는 검증자끼리 합치는 것이라 인출과 다릅니다.",
+   "url": "https://www.tokenpost.kr/news/cryptocurrency/459833",
+   "src": "토큰포스트"
   },
   {
    "tag": "관찰",
    "title": "다음 업그레이드(Glamsterdam)",
-   "text": "2026년 상반기 예정에서 밀려 2027년 적용이 예상됩니다. 테스트망에는 이미 적용됐습니다. 일정이 또 밀리는지 봐야 합니다.",
-   "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317",
-   "src": "FXStreet"
+   "text": "개발자들은 2027년 1월 26일 본 네트워크 적용을 목표로 합니다. 12월 15일 테스트망(Hoodi)에 적용됐는데, 초반에 블록 누락이 있었지만 대체로 회복했습니다. 일정이 또 밀리는지 봐야 합니다.",
+   "url": "https://seedcrypt.app/blog/ethereum-glamsterdam-january-26-confirmed-hoodi-missed-blocks-new-address-gas",
+   "src": "SeedCrypt"
+  },
+  {
+   "tag": "관찰",
+   "title": "한국 디지털자산기본법 지연",
+   "text": "12월 3일 국회 공청회를 열었지만, 17일 기준 다음 심사 날짜가 잡히지 않아 연내 심사가 어려워졌습니다. 거래소 대주주 지분 제한과 원화 스테이블코인 발행 자격이 주요 쟁점입니다. 국내 제도 문제라 세계 가격에 주는 영향은 작습니다.",
+   "url": "https://www.blockmedia.co.kr/archives/1180444",
+   "src": "블록미디어"
   },
   {
    "tag": "호재",
