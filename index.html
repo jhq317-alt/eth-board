@@ -66,7 +66,8 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 #pc{touch-action:pan-y}.card .seg button{padding:0 12px;font-size:15px}
 #sc li{padding:13px 0;border-top:1px solid var(--line)}#sc li>div{display:flex;justify-content:space-between;gap:12px}#sc strong{font-size:18px;font-weight:600}#sc i{display:block;position:relative;height:10px;border-radius:9px;background:var(--bg);margin:7px 0}#sc u{display:block;height:100%;border-radius:9px}#sc s{position:absolute;top:-3px;width:3px;height:16px;border-radius:2px;background:var(--ink)}
 .big2{font-size:22px}.ck2 li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.ck2 i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--dim)}.ck2 .on i{background:var(--c);border-color:var(--c)}.ck2 span{flex:1}.ck2 small{font-size:14px;color:var(--dim);text-align:right}
-.wide{grid-column:1/-1}.dm{margin-top:22px;background:var(--line)}
+.wide{grid-column:1/-1}.vd{font-size:20px;font-weight:600;line-height:1.4;margin:8px 0 14px}.pb li{padding:9px 0}.pb div{display:flex;justify-content:space-between;gap:12px}.pb i{display:block;height:7px;border-radius:9px;background:var(--bg);margin-top:6px}.pb u{display:block;height:100%;border-radius:9px;background:var(--a)}.is p b{color:var(--ink)}
+.dm{margin-top:22px;background:var(--line)}
 .is{border-top:1px solid var(--line)}.is summary{font-size:16px;font-weight:500;padding:12px 0;display:flex;align-items:center;gap:10px;list-style:none}.is summary::-webkit-details-marker{display:none}.is summary::after{content:"+";margin-left:auto;color:var(--dim)}.is[open] summary::after{content:"−"}.is p{color:var(--dim);font-size:15px;margin:0 0 14px}.is a{color:var(--a)}
 .is em{flex:none;font-style:normal;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid}.bad{color:var(--r)}.good{color:var(--c)}.mid{color:var(--b)}
 #more>summary{padding:0}#more[open]>summary{padding-bottom:14px}
@@ -82,7 +83,9 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 <div class="tiles" id="tiles"></div></section>
 <section class="card"><div class="top"><h2>가격 흐름</h2><div class="seg" id="pr" role="group" aria-label="기간"><button type="button" data-d="90" aria-pressed="false">3개월</button><button type="button" data-d="365" aria-pressed="true">1년</button><button type="button" data-d="3000" aria-pressed="false">전체</button></div></div>
 <p class="dim" id="pcV">차트를 누르면 그날 가격이 나옵니다</p><svg id="pc" role="img" aria-label="이더리움 가격과 저점, 추세 전환 기준, 전고점"></svg></section>
-<section class="card"><div class="top"><h2>상승 전환 체크리스트</h2><b id="ckN" class="big2">–</b></div><p class="dim">많이 켜질수록 분위기가 좋아진 것입니다. 검증된 매수 신호는 아닙니다.</p><ul id="ckL" class="ck2"></ul></section>
+<section class="card"><h2>종합 판단</h2><p class="vd" id="vd">–</p><ul id="ckL" class="ck2"></ul>
+<h3 style="margin:18px 0 2px">앞으로의 확률</h3><p class="dim">12월 24일, $1,522 기준. 과거 변동성으로 2만 번 모의 계산한 값과 과거 사례를 함께 본 범위입니다.</p><ul class="pb"><li><div><span>1년 안에 $2,081 도달</span><b>58~69%</b></div><i><u style="margin-left:58%;width:11%"></u></i></li><li><div><span>1년 안에 저점 $1,241 붕괴</span><b>51~78%</b></div><i><u style="margin-left:51%;width:27%"></u></i></li><li><div><span>1년 안에 전고점 $4,956 회복</span><b>6~26%</b></div><i><u style="margin-left:6%;width:20%"></u></i></li><li><div><span>2029년 중반까지 전고점 회복</span><b>21~40%</b></div><i><u style="margin-left:21%;width:19%"></u></i></li></ul>
+<details class="is"><summary>규칙을 과거로 시험한 결과</summary><p><em class="tg good">채택</em> <b>비트코인이 200일선 위일 때만 보유</b><br>2018년 이후 12.6배 (계속 보유는 2.1배). 기준을 100~300일로 바꿔도, 앞뒤 기간을 나눠도 계속 보유보다 나았음</p><p><em class="tg mid">참고</em> <b>고점보다 65% 넘게 하락</b><br>1년 뒤 78%가 상승, 중간값 +67%. 최악은 −69%. 겹치지 않는 사례는 6번 정도</p><p><em class="tg bad">탈락</em> <b>주봉 추세 "상승"</b><br>1년 뒤 중간값 −15%. "하락"일 때가 오히려 +22%</p><p><em class="tg bad">탈락</em> <b>이더리움이 비트코인보다 강함</b><br>강할 때 1년 뒤 −7%, 약할 때 +29%</p><p><em class="tg bad">탈락</em> <b>추세·비트코인·상대 강도가 모두 좋음</b><br>1년 뒤 중간값 −30%. 다 좋아 보일 때가 고점에 가까웠음</p><p>2018년 1월~2026년 12월 일별 종가, 매매 비용 0.1%, 세금 제외. 과거에 통한 규칙이 앞으로도 통한다는 보장은 없습니다.</p></details></section>
 <section class="card"><h2>다음 고점은 어디까지?</h2><p class="dim">흰 선이 현재가입니다. 확률이 아니라 가정별 계산값입니다.</p><ul id="sc"></ul></section>
 <section class="card"><h2>과거 사이클과 비교</h2><p class="dim" id="cycP"></p>
 <div class="lg"><span><i style="background:var(--ink)"></i>지금</span><span><i style="background:var(--a)"></i>2018년 고점 이후</span><span><i style="background:var(--b)"></i>2021년 고점 이후</span></div>
@@ -132,6 +135,7 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 <p>사이클 비교는 Coinbase 일봉으로 계산합니다. 과거 고점은 $1,420(2018년 1월 13일), $4,868(2021년 11월 10일), $4,956(2025년 8월 24일)이고, 과거 두 사이클은 2주 간격 종가입니다.</p>
 <p>감마는 Deribit 옵션마다 블랙-숄즈 감마 × 미결제약정 × 지수² × 1%로 구해 행사가별로 더한 값입니다. 콜과 풋을 모두 양수로 더하므로 딜러의 방향이나 반등을 뜻하지 않습니다.</p>
 <p>주간 σ 밴드는 직전 금요일 16:00(뉴욕) 무기한 선물 가격에 그때의 DVOL ÷ √52를 적용했습니다.</p>
+<p>종합 판단의 검증에는 Coin Metrics(2021년 3월 이전)와 Coinbase 가격을 썼습니다. 확률 범위는 2018년 이후와 2022년 말 이후 변동성, 평균 수익을 넣은 경우와 뺀 경우, 비슷한 낙폭의 과거 사례를 모두 포함합니다.</p>
 <p>추세는 확정된 봉만 쓰고, 네 조건 중 3개 이상 맞으면 상승, 1개 이하면 하락, 2개면 혼조로 표시합니다. 이 보드에서 정한 단순 규칙이며 검증된 매매 신호가 아닙니다.</p>
 <p>도미넌스는 CoinGecko 기준이며 사이트마다 계산 방식이 달라 1~3%p 차이가 날 수 있습니다. 출처: Deribit(옵션, DVOL), Coinbase(일봉, 시간봉), OKX(펀딩비). 시각은 모두 한국 시간입니다. 시그마레인지와는 관계없는 개인용 보드입니다.</p>
 </details>
@@ -394,12 +398,10 @@ $('pr').onclick = e => { const b = e.target.closest('button'); if (!b) return; d
 new ResizeObserver(draw).observe($('cyc'));
 })();
 </script>
-<script>// 비트코인, 도미넌스, 상승 전환 체크리스트
+<script>// 비트코인, 도미넌스, 종합 판단
 (() => {
 const $ = id => document.getElementById(id), DAY = 864e5, NEWS = Date.UTC(2026, 11, 24);
 const usd = v => '$' + Math.round(v).toLocaleString('en-US'), sp = v => (v < 0 ? '−' : '+') + Math.abs(v * 100).toFixed(0) + '%';
-// 직접 확인해서 적는 값. 바뀌면 여기만 고친다.
-const MANUAL = { rate: [false, '인상 중'], etf: [false, '1주 유입'] };
 const HIGH = 124700; // 2025년 10월 비트코인 종가 고점(약)
 let dom = null, domAt = 0, series = [], Q = null;
 function ratio() {
@@ -427,10 +429,11 @@ const bc = D.btc.map(b => b[1]), btc = bc[bc.length - 1], avg = bc.slice(-200).r
 const w = pair.slice(-91), re = [], rb = []; for (let i = 1; i < w.length; i++) { re.push(Math.log(w[i][2] / w[i - 1][2])); rb.push(Math.log(w[i][3] / w[i - 1][3])); }
 const m = a => a.reduce((x, y) => x + y, 0) / a.length, me = m(re), mb = m(rb), cov = (a, b, x, y) => m(a.map((v, i) => (v - x) * (b[i] - y)));
 Q = { btc, top: Math.max(HIGH, ...bc), up: btc > avg, r30: last[1] / pair[n - 31][1] - 1, r90: last[1] / pair[n - 91][1] - 1, cor: cov(re, rb, me, mb) / Math.sqrt(cov(re, re, me, me) * cov(rb, rb, mb, mb)) };
-const turn = R.levels[0][0], ck = [['이더리움 주봉 추세가 상승', L.state === '상승', L.state], ['가격이 전환 기준 위', D.spot > turn, usd(turn) + '까지 ' + (D.spot > turn ? '돌파' : sp(turn / D.spot - 1))], ['비트코인이 200일선 위', btc > avg, usd(avg)], ['이더리움이 비트코인보다 강함', Q.r90 > 0, '90일 ' + sp(Q.r90)], ['미국 금리가 내려가는 중', ...MANUAL.rate], ['ETF에 4주 연속 자금 유입', ...MANUAL.etf]];
-$('ckN').textContent = ck.filter(c => c[1]).length + ' / ' + ck.length;
+const ath = Math.max(4956, ...D.eth.slice(-900).map(b => b[2])), dd = D.spot / ath - 1, cheap = dd <= -.65, on = btc > avg;
+$('vd').textContent = cheap && !on ? '가격은 싼 편이지만, 상승 신호는 아직 꺼져 있습니다.' : cheap && on ? '가격이 싼 편이고, 상승 신호도 켜졌습니다.' : on ? '상승 신호는 켜져 있지만, 크게 싼 가격은 아닙니다.' : '크게 싼 가격도 아니고, 상승 신호도 꺼져 있습니다.';
+const ck = [['비트코인이 200일선 위 (핵심 신호)', on, usd(avg) + (on ? ' 위' : '까지 ' + sp(avg / btc - 1))], ['고점보다 65% 넘게 하락한 가격대', cheap, '지금 ' + sp(dd)]];
 $('ckL').innerHTML = ck.map(c => '<li class="' + (c[1] ? 'on' : '') + '"><i role="img" aria-label="' + (c[1] ? '충족' : '미충족') + '"></i><span>' + c[0] + '</span><small>' + c[2] + '</small></li>').join('');
-const old = Math.floor((Date.now() - NEWS) / DAY); $('isD').textContent = '2026년 12월 24일에 정리한 내용입니다. 뉴스와 금리·ETF 항목은 자동으로 바뀌지 않습니다.' + (old > 14 ? ' ' + old + '일 지나 오래된 정보일 수 있습니다.' : '');
+const old = Math.floor((Date.now() - NEWS) / DAY); $('isD').textContent = '2026년 12월 24일에 정리한 내용입니다. 이 항목들은 자동으로 바뀌지 않습니다.' + (old > 14 ? ' ' + old + '일 지나 오래된 정보일 수 있습니다.' : '');
 show(); ratio(); dominance();
 };
 new ResizeObserver(ratio).observe($('rt'));
