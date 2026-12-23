@@ -66,7 +66,8 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 #pc{touch-action:pan-y}.card .seg button{padding:0 12px;font-size:15px}
 #sc li{padding:13px 0;border-top:1px solid var(--line)}#sc li>div{display:flex;justify-content:space-between;gap:12px}#sc strong{font-size:18px;font-weight:600}#sc i{display:block;position:relative;height:10px;border-radius:9px;background:var(--bg);margin:7px 0}#sc u{display:block;height:100%;border-radius:9px}#sc s{position:absolute;top:-3px;width:3px;height:16px;border-radius:2px;background:var(--ink)}
 .big2{font-size:22px}.ck2 li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.ck2 i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--dim)}.ck2 .on i{background:var(--c);border-color:var(--c)}.ck2 span{flex:1}.ck2 small{font-size:14px;color:var(--dim);text-align:right}
-.wide{grid-column:1/-1}.vd{font-size:20px;font-weight:600;line-height:1.4;margin:8px 0 14px}.pb li{padding:9px 0}.pb div{display:flex;justify-content:space-between;gap:12px}.pb i{display:block;height:7px;border-radius:9px;background:var(--bg);margin-top:6px}.pb u{display:block;height:100%;border-radius:9px;background:var(--a)}.is p b{color:var(--ink)}
+.wide{grid-column:1/-1}#nw li{padding:11px 0;border-top:1px solid var(--line)}#nw a{display:block;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.45}
+.vd{font-size:20px;font-weight:600;line-height:1.4;margin:8px 0 14px}.pb li{padding:9px 0}.pb div{display:flex;justify-content:space-between;gap:12px}.pb i{display:block;height:7px;border-radius:9px;background:var(--bg);margin-top:6px}.pb u{display:block;height:100%;border-radius:9px;background:var(--a)}.is p b{color:var(--ink)}
 .dm{margin-top:22px;background:var(--line)}
 .is{border-top:1px solid var(--line)}.is summary{font-size:16px;font-weight:500;padding:12px 0;display:flex;align-items:center;gap:10px;list-style:none}.is summary::-webkit-details-marker{display:none}.is summary::after{content:"+";margin-left:auto;color:var(--dim)}.is[open] summary::after{content:"−"}.is p{color:var(--dim);font-size:15px;margin:0 0 14px}.is a{color:var(--a)}
 .is em{flex:none;font-style:normal;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid}.bad{color:var(--r)}.good{color:var(--c)}.mid{color:var(--b)}
@@ -84,7 +85,7 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 <section class="card"><div class="top"><h2>가격 흐름</h2><div class="seg" id="pr" role="group" aria-label="기간"><button type="button" data-d="90" aria-pressed="false">3개월</button><button type="button" data-d="365" aria-pressed="true">1년</button><button type="button" data-d="3000" aria-pressed="false">전체</button></div></div>
 <p class="dim" id="pcV">차트를 누르면 그날 가격이 나옵니다</p><svg id="pc" role="img" aria-label="이더리움 가격과 저점, 추세 전환 기준, 전고점"></svg></section>
 <section class="card"><h2>종합 판단</h2><p class="vd" id="vd">–</p><ul id="ckL" class="ck2"></ul>
-<h3 style="margin:18px 0 2px">앞으로의 확률</h3><p class="dim">12월 24일, $1,522 기준. 과거 변동성으로 2만 번 모의 계산한 값과 과거 사례를 함께 본 범위입니다.</p><ul class="pb"><li><div><span>1년 안에 $2,081 도달</span><b>58~69%</b></div><i><u style="margin-left:58%;width:11%"></u></i></li><li><div><span>1년 안에 저점 $1,241 붕괴</span><b>51~78%</b></div><i><u style="margin-left:51%;width:27%"></u></i></li><li><div><span>1년 안에 전고점 $4,956 회복</span><b>6~26%</b></div><i><u style="margin-left:6%;width:20%"></u></i></li><li><div><span>2029년 중반까지 전고점 회복</span><b>21~40%</b></div><i><u style="margin-left:21%;width:19%"></u></i></li></ul>
+<h3 style="margin:18px 0 2px">앞으로의 확률</h3><p class="dim" id="pbD"></p><ul class="pb" id="pb"></ul>
 <details class="is"><summary>규칙을 과거로 시험한 결과</summary><p><em class="tg good">채택</em> <b>비트코인이 200일선 위일 때만 보유</b><br>2018년 이후 12.6배 (계속 보유는 2.1배). 기준을 100~300일로 바꿔도, 앞뒤 기간을 나눠도 계속 보유보다 나았음</p><p><em class="tg mid">참고</em> <b>고점보다 65% 넘게 하락</b><br>1년 뒤 78%가 상승, 중간값 +67%. 최악은 −69%. 겹치지 않는 사례는 6번 정도</p><p><em class="tg bad">탈락</em> <b>주봉 추세 "상승"</b><br>1년 뒤 중간값 −15%. "하락"일 때가 오히려 +22%</p><p><em class="tg bad">탈락</em> <b>이더리움이 비트코인보다 강함</b><br>강할 때 1년 뒤 −7%, 약할 때 +29%</p><p><em class="tg bad">탈락</em> <b>추세·비트코인·상대 강도가 모두 좋음</b><br>1년 뒤 중간값 −30%. 다 좋아 보일 때가 고점에 가까웠음</p><p>2018년 1월~2026년 12월 일별 종가, 매매 비용 0.1%, 세금 제외. 과거에 통한 규칙이 앞으로도 통한다는 보장은 없습니다.</p></details></section>
 <section class="card"><h2>다음 고점은 어디까지?</h2><p class="dim">흰 선이 현재가입니다. 확률이 아니라 가정별 계산값입니다.</p><ul id="sc"></ul></section>
 <section class="card"><h2>과거 사이클과 비교</h2><p class="dim" id="cycP"></p>
@@ -92,17 +93,8 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 <svg id="cyc" role="img" aria-label="고점 이후 전고점 대비 가격 비율, 사이클 세 개 비교"></svg></section><section class="card"><h2>비트코인과 도미넌스</h2><p id="btS"></p><div class="tiles" id="btT"></div>
 <div class="gg dm"><i id="dmD"></i></div><div class="gt"><span>1년 최저 51.3%</span><span id="dmL">비트코인 도미넌스</span><span>1년 최고 58.8%</span></div>
 <h3 style="margin:20px 0 4px">이더리움이 비트코인보다 강한가</h3><p class="dim">선이 오르면 이더리움이 더 강한 것입니다(ETH/BTC, 1년).</p><svg id="rt" role="img" aria-label="ETH/BTC 비율 1년 흐름"></svg></section>
-<section class="card wide"><h2>이더리움에 영향 주는 것</h2><p>금리와 ETF 자금은 부담이고, 네트워크 사용은 늘고 있습니다. 항목을 누르면 설명이 나옵니다.</p>
-<details class="is"><summary><em class="bad">악재</em>미국 금리 인상</summary><p>12월 9일 기준금리를 4.00~4.25%로 올렸고, 2027년에도 두 차례 더 올릴 것으로 예상합니다. 금리가 높으면 코인 같은 위험자산에 돈이 덜 들어옵니다. <a href="https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html" target="_blank" rel="noopener">출처: CNBC</a></p></details>
-<details class="is"><summary><em class="bad">악재</em>미국 코인법(CLARITY) 상원에서 막힘</summary><p>하원은 통과했지만 9월 15일 상원 절차 투표에서 49 대 50으로 막혔습니다(60표 필요). 2027년 1월 3일 회기가 끝나면 폐기되어 다시 발의해야 합니다. <a href="https://www.coinperps.com/learn/what-is-the-clarity-act" target="_blank" rel="noopener">출처: CoinPerps</a></p></details>
-<details class="is"><summary><em class="bad">악재</em>양자컴퓨터 보안 우려</summary><p>12월 초 암호 교체 권고가 나온 뒤 급락해 5일에 이번 하락의 저점을 찍었습니다. 이더리움 재단이 대응 업그레이드를 준비하고 있습니다. <a href="https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317" target="_blank" rel="noopener">출처: FXStreet</a></p></details>
-<details class="is"><summary><em class="mid">관찰</em>이더리움 ETF 자금</summary><p>11주 연속 빠져나가다가 12월 18일 주간에 4,780만 달러가 들어왔습니다. 11월 한 달 유출이 약 14.9억 달러라 아직 작은 규모이고, 이어지는지가 중요합니다. <a href="https://blockscholesresearch.substack.com/p/altcoins-analytics-21st-december" target="_blank" rel="noopener">출처: Block Scholes</a></p></details>
-<details class="is"><summary><em class="mid">관찰</em>스테이킹 물량</summary><p>전체의 약 36%가 묶여 있어 시장에 풀린 물량이 줄었습니다. 반면 12월 15일 기준 약 145만 ETH가 인출을 기다려, 풀리면 매도 물량이 될 수 있습니다. <a href="https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317" target="_blank" rel="noopener">출처: FXStreet</a></p></details>
-<details class="is"><summary><em class="mid">관찰</em>다음 업그레이드(Glamsterdam)</summary><p>2026년 상반기 예정에서 밀려 2027년 적용이 예상됩니다. 테스트망에는 이미 적용됐습니다. 일정이 또 밀리는지 봐야 합니다. <a href="https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317" target="_blank" rel="noopener">출처: FXStreet</a></p></details>
-<details class="is"><summary><em class="good">호재</em>네트워크 사용 증가</summary><p>2026년 1~10월 하루 평균 거래가 217만 건으로 1년 전보다 54% 늘었습니다. 다만 수수료가 크게 싸져서 사용 증가가 가격으로 바로 이어지지는 않았습니다. <a href="https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317" target="_blank" rel="noopener">출처: FXStreet</a></p></details>
-<details class="is"><summary><em class="good">호재</em>미국에서 디지털 상품으로 분류</summary><p>3월 미국 증권·상품 당국이 이더리움을 디지털 상품으로 봤습니다. 증권으로 규제될 위험이 줄었지만, 법으로 확정된 것은 아닙니다. <a href="https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-annual-forecast-2027-can-eth-recover-as-institutional-adoption-outpaces-price-growth-202612221317" target="_blank" rel="noopener">출처: FXStreet</a></p></details>
-<details class="is"><summary><em class="good">호재</em>한국 코인 과세 2029년으로 연기</summary><p>12월 2일 국회를 통과해 2027년 1월 시행이 2년 미뤄졌습니다. 국내 투자자에게는 좋은 소식이지만 세계 가격에 주는 영향은 작습니다. <a href="https://www.digitalasset.works/news/articleView.html?idxno=44738" target="_blank" rel="noopener">출처: 디지털애셋</a></p></details>
-<p class="dim" id="isD" style="margin:14px 0 0"></p></section></div>
+<section class="card"><h2>방금 들어온 뉴스</h2><p class="dim" id="nwS">불러오는 중</p><ul id="nw"></ul></section>
+<section class="card"><h2>이더리움에 영향 주는 것</h2><p id="isS"></p><div id="isL"></div><p class="dim" id="isD" style="margin:14px 0 0">불러오는 중</p></section></div>
 <p id="err" hidden></p>
 <section id="alert" class="card"><h2>가격 알림</h2>
 <p class="dim">정한 가격에 닿으면 브라우저 알림과 소리로 한 번 알려 줍니다. 이 페이지를 열어 둔 동안에만 작동하며, 다른 탭을 보고 있어도 약 30초~1분마다 가격을 확인합니다.</p>
@@ -400,7 +392,7 @@ new ResizeObserver(draw).observe($('cyc'));
 </script>
 <script>// 비트코인, 도미넌스, 종합 판단
 (() => {
-const $ = id => document.getElementById(id), DAY = 864e5, NEWS = Date.UTC(2026, 11, 24);
+const $ = id => document.getElementById(id), DAY = 864e5;
 const usd = v => '$' + Math.round(v).toLocaleString('en-US'), sp = v => (v < 0 ? '−' : '+') + Math.abs(v * 100).toFixed(0) + '%';
 const HIGH = 124700; // 2025년 10월 비트코인 종가 고점(약)
 let dom = null, domAt = 0, series = [], Q = null;
@@ -433,9 +425,33 @@ const ath = Math.max(4956, ...D.eth.slice(-900).map(b => b[2])), dd = D.spot / a
 $('vd').textContent = cheap && !on ? '가격은 싼 편이지만, 상승 신호는 아직 꺼져 있습니다.' : cheap && on ? '가격이 싼 편이고, 상승 신호도 켜졌습니다.' : on ? '상승 신호는 켜져 있지만, 크게 싼 가격은 아닙니다.' : '크게 싼 가격도 아니고, 상승 신호도 꺼져 있습니다.';
 const ck = [['비트코인이 200일선 위 (핵심 신호)', on, usd(avg) + (on ? ' 위' : '까지 ' + sp(avg / btc - 1))], ['고점보다 65% 넘게 하락한 가격대', cheap, '지금 ' + sp(dd)]];
 $('ckL').innerHTML = ck.map(c => '<li class="' + (c[1] ? 'on' : '') + '"><i role="img" aria-label="' + (c[1] ? '충족' : '미충족') + '"></i><span>' + c[0] + '</span><small>' + c[2] + '</small></li>').join('');
-const old = Math.floor((Date.now() - NEWS) / DAY); $('isD').textContent = '2026년 12월 24일에 정리한 내용입니다. 이 항목들은 자동으로 바뀌지 않습니다.' + (old > 14 ? ' ' + old + '일 지나 오래된 정보일 수 있습니다.' : '');
-show(); ratio(); dominance();
+prob(D.spot, dd, D.eth); show(); ratio(); dominance();
 };
+// 기준 가격에 한 번이라도 닿을 확률. 변동성 2가지 x 평균 수익 유무, 비슷한 낙폭의 과거 사례(h)
+const N = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), q = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; };
+const hit = (p, k, T, v, m) => { const u = k > p ? 1 : -1, b = Math.abs(Math.log(k / p)) + .5826 * v / Math.sqrt(365), g = m * u, r = v * Math.sqrt(T); return N((g * T - b) / r) + Math.exp(2 * g * b / (v * v)) * N((-b - g * T) / r); };
+function prob(p, dd, eth) {
+const low = Math.min(...eth.filter(b => b[0] > Date.UTC(2025, 7, 24)).map(b => b[3])), T9 = (Date.UTC(2029, 5, 15) - Date.now()) / 31536e6, deep = dd <= -.65;
+const rows = [['1년 안에 $2,081 도달', 2081, 1], ['1년 안에 저점 ' + usd(low) + ' 붕괴', low, 1, .51], ['1년 안에 전고점 $4,956 회복', 4956, 1, .26]]; if (T9 > 1) rows.push(['2029년 중반까지 전고점 회복', 4956, T9]);
+$('pb').innerHTML = rows.filter(r => Math.abs(r[1] / p - 1) > .005 && (r[1] > p || r[1] === low)).map(r => { const a = [[.847, 0], [.847, .085], [.625, 0], [.625, .052]].map(x => hit(p, r[1], r[2], x[0], x[1])); if (r[3] && deep) a.push(r[3]); const lo = Math.round(Math.min(...a) * 100), hi = Math.round(Math.max(...a) * 100); return '<li><div><span>' + r[0] + '</span><b>' + lo + '~' + hi + '%</b></div><i><u style="margin-left:' + lo + '%;width:' + Math.max(1, hi - lo) + '%"></u></i></li>'; }).join('');
+$('pbD').textContent = '현재가 ' + usd(p) + ' 기준으로 바로 계산합니다. 과거 변동성과 과거 사례에서 나온 범위이며, 뉴스는 반영되지 않습니다.';
+}
+// 뉴스와 이슈. 받아 온 글은 모두 글자로만 넣는다.
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const link = (u, x) => { const a = el('a', '', x); if (/^https:\/\//.test(u)) a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 60 ? m + '분 전' : m < 2880 ? Math.round(m / 60) + '시간 전' : Math.round(m / 1440) + '일 전'; };
+const load = async u => { const r = await fetch(u + '?t=' + Math.floor(Date.now() / 6e4), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+async function news() {
+try { const d = await load('https://raw.githubusercontent.com/jhq317-alt/eth-board/data/news.json');
+$('nw').replaceChildren(...d.items.slice(0, 10).map(n => { const li = el('li'); li.append(link(n.u, n.t), el('span', 'dim', n.c + ' · ' + n.s + ' · ' + ago(n.at))); return li; }));
+$('nwS').textContent = ago(d.at) + '에 확인 · 약 30분마다 자동으로 모읍니다.' + (Date.now() - d.at > 6 * 36e5 ? ' 갱신이 늦어지고 있습니다.' : ''); } catch (e) { if (!$('nw').children.length) $('nwS').textContent = '뉴스를 받지 못했습니다. 새로고침을 눌러 주세요.'; }
+try { const d = await load('issues.json'), open = new Set([...document.querySelectorAll('#isL details[open]')].map(x => x.dataset.t)), k = { 악재: 'bad', 호재: 'good', 관찰: 'mid' };
+$('isS').textContent = d.summary + ' 항목을 누르면 설명이 나옵니다.';
+$('isL').replaceChildren(...d.items.map(n => { const x = el('details', 'is'), h = el('summary'), p = el('p', '', n.text + ' '); x.dataset.t = n.title; x.open = open.has(n.title); h.append(el('em', k[n.tag] || 'mid', n.tag), n.title); p.append(link(n.url, '출처: ' + n.src)); x.append(h, p); return x; }));
+const old = Math.floor((Date.now() - Date.parse(d.updated + 'T00:00:00+09:00')) / DAY); $('isD').textContent = d.updated.replace(/-/g, '.') + '에 확인한 해설입니다.' + (old > 3 ? ' ' + old + '일 지나 오래된 내용일 수 있습니다.' : ''); } catch (e) { if (!$('isL').children.length) $('isD').textContent = '해설을 받지 못했습니다. 새로고침을 눌러 주세요.'; }
+}
+news(); setInterval(() => { if (!document.hidden) news(); }, 3e5);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) news(); }); $('re').addEventListener('click', news);
 new ResizeObserver(ratio).observe($('rt'));
 })();
 </script>
