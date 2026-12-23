@@ -18,6 +18,7 @@ header{background:var(--band);color:#fff;padding-block:20px 24px}
 h1{font-size:20px;font-weight:600;margin:0}
 .live{display:flex;gap:12px;align-items:center;font-size:14px}
 button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+input{font:inherit;font-size:16px;min-height:44px;width:160px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 header button{background:transparent;color:#fff;border-color:#ffffff80}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
@@ -55,10 +56,14 @@ footer{padding-block:28px 48px}
 <div class="big"><div><div id="px">–</div><div id="chg">&nbsp;</div></div>
 <div class="hz"><div><span>단기 · 주간 σ 위치</span><b id="h1">–</b></div><div><span>중기 · 일봉 추세</span><b id="h2">–</b></div><div><span>장기 · 주봉 추세</span><b id="h3">–</b></div></div></div>
 </div></header>
-<nav aria-label="섹션"><div class="w"><a href="#now-s">현시점 분석</a><a href="#levels">단기 레벨</a><a href="#mid">중기 추세</a><a href="#long">장기 추세</a><a href="#expiry">만기·변동성</a><a href="#how">계산 방식</a></div></nav>
+<nav aria-label="섹션"><div class="w"><a href="#now-s">현시점 분석</a><a href="#alert">가격 알림</a><a href="#levels">단기 레벨</a><a href="#mid">중기 추세</a><a href="#long">장기 추세</a><a href="#expiry">만기·변동성</a><a href="#how">계산 방식</a></div></nav>
 <p id="err" class="w" hidden></p>
 <main class="w">
 <section id="now-s"><h2 id="sumT">현시점 분석</h2><ul id="now"></ul></section>
+<section id="alert"><h2>가격 알림</h2>
+<p class="dim">정한 가격에 닿으면 브라우저 알림과 소리로 한 번 알려 줍니다. 이 페이지를 열어 둔 동안에만 작동하며, 다른 탭을 보고 있어도 약 30초~1분마다 가격을 확인합니다.</p>
+<form class="bar" id="alF"><label for="alP">ETH 가격 (USD)</label><input id="alP" type="number" min="1" step="any" inputmode="decimal" required><button type="submit">알림 추가</button></form>
+<p class="dim" id="alS" role="status"></p><ul class="ck" id="alL"></ul></section>
 <section id="levels"><h2>단기: 감마가 몰린 가격과 이번 주 σ 밴드</h2>
 <p class="dim">왼쪽은 최근 12일 가격과 주간 밴드, 오른쪽 막대는 행사가별 감마 크기입니다. 막대가 길수록 옵션 헤지 거래가 몰릴 수 있는 가격입니다.</p>
 <div class="bar"><label for="ex">만기</label><select id="ex"></select></div>
@@ -499,4 +504,55 @@ let rz; const sizeObs = new ResizeObserver(() => { clearTimeout(rz); rz = setTim
   document.addEventListener('visibilitychange', () => { if (live && !document.hidden && Date.now() - D.at > 6e4) refresh(false); });
 })();
 }
-</script></body></html>
+</script><script>// 가격 알림. 보드와 따로 Deribit 지수를 확인하므로 탭이 뒤에 있어도 작동한다.
+(() => {
+const $ = id => document.getElementById(id), KEY = 'eth-alerts', title = document.title;
+const URL_PX = 'https://www.deribit.com/api/v2/public/get_index_price?index_name=eth_usd';
+const fmt = v => '$' + v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+let list = [], px = null, busy = false, ac = null, fail = false;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) list = s.filter(a => a && a.p > 0 && (a.up === true || a.up === false)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} };
+function draw() {
+$('alL').innerHTML = list.map((a, i) => `<li><span>${fmt(a.p)} ${a.up ? '이상' : '이하'}${a.hit ? `<span class="tag">도달 · ${new Date(a.hit).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}</span>` : ''}</span><button type="button" data-i="${i}" aria-label="${fmt(a.p)} 알림 삭제">삭제</button></li>`).join('');
+const perm = 'Notification' in window ? Notification.permission : 'none';
+$('alS').textContent = (px == null ? (fail ? '가격을 받지 못했습니다. 연결되면 다시 확인합니다.' : '') : `확인한 가격 ${fmt(px)}${fail ? ' (최근 확인 실패, 다시 시도 중)' : ''}`)
++ (list.length && perm !== 'granted' ? ' 브라우저 알림이 허용되지 않아 화면 표시와 소리로만 알립니다.' : '');
+}
+function beep() {
+try { if (!ac) return; ac.resume(); [0, .3, .6].forEach(d => { const o = ac.createOscillator(), g = ac.createGain(); g.gain.value = .15; o.frequency.value = 880; o.connect(g).connect(ac.destination); o.start(ac.currentTime + d); o.stop(ac.currentTime + d + .18); }); } catch (e) {}
+}
+function fire(a) {
+const msg = `ETH ${fmt(px)}: 알림가 ${fmt(a.p)} ${a.up ? '이상' : '이하'} 도달`;
+document.title = '🔔 ' + msg; beep();
+try { if (Notification.permission === 'granted') new Notification('이더리움 가격 알림', { body: msg, requireInteraction: true }); } catch (e) {}
+}
+async function check() {
+if (busy) return; busy = true;
+const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+try {
+const r = await fetch(URL_PX, { signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status);
+const v = (await r.json()).result.index_price; if (!(v > 0)) throw new Error('가격 없음');
+px = v; fail = false;
+for (const a of list) if (!a.hit && (a.up ? px >= a.p : px <= a.p)) { a.hit = Date.now(); fire(a); }
+save();
+} catch (e) { fail = true; }
+clearTimeout(t); busy = false; draw();
+}
+$('alF').onsubmit = async e => {
+e.preventDefault(); const p = +$('alP').value; if (!(p > 0)) return;
+try { ac = ac || new AudioContext(); ac.resume(); } catch (e) {}
+try { if (Notification.permission === 'default') await Notification.requestPermission(); } catch (e) {}
+await check();
+if (px == null || fail) { $('alS').textContent = '현재가를 받지 못해 알림을 추가하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'; return; }
+if (p === px) { $('alS').textContent = '현재가와 같은 가격입니다. 다른 가격을 입력해 주세요.'; return; }
+list.push({ p, up: p > px, hit: 0 }); save(); $('alP').value = ''; draw();
+};
+$('alL').onclick = e => { const b = e.target.closest('button'); if (!b) return; list.splice(+b.dataset.i, 1); save(); draw(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { document.title = title; if (list.some(a => !a.hit)) check(); } });
+window.addEventListener('focus', () => { document.title = title; });
+document.addEventListener('pointerdown', () => { try { ac = ac || new AudioContext(); ac.resume(); } catch (e) {} }, { once: true });
+draw(); if (list.some(a => !a.hit)) check();
+setInterval(() => { if (list.some(a => !a.hit)) check(); }, 3e4);
+})();
+</script>
+</body></html>
