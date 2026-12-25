@@ -71,6 +71,8 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 .dm{margin-top:22px;background:var(--line)}
 .is{border-top:1px solid var(--line)}.is summary{font-size:16px;font-weight:500;padding:12px 0;display:flex;align-items:center;gap:10px;list-style:none}.is summary::-webkit-details-marker{display:none}.is summary::after{content:"+";margin-left:auto;color:var(--dim)}.is[open] summary::after{content:"−"}.is p{color:var(--dim);font-size:15px;margin:0 0 14px}.is a{color:var(--a)}
 .is em{flex:none;font-style:normal;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid}.bad{color:var(--r)}.good{color:var(--c)}.mid{color:var(--b)}
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fl>div{background:var(--bg);border-radius:12px;padding:16px}.fl h3{display:flex;justify-content:space-between;gap:8px;font-size:18px;margin:0 0 8px}.fl p{font-size:15px}.fl li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.fl li span{color:var(--dim)}.fl li b{font-weight:600;text-align:right}
+@media(max-width:900px){.fl{grid-template-columns:minmax(0,1fr)}}
 #more>summary{padding:0}#more[open]>summary{padding-bottom:14px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}main.w{padding-inline:12px}.card,section.card{padding:18px 16px}}
 </style></head><body>
@@ -87,6 +89,12 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 <section class="card"><h2>종합 판단</h2><p class="vd" id="vd">–</p><ul id="ckL" class="ck2"></ul>
 <h3 style="margin:18px 0 2px">앞으로의 확률</h3><p class="dim" id="pbD"></p><ul class="pb" id="pb"></ul>
 <details class="is"><summary>규칙을 과거로 시험한 결과</summary><p><em class="tg good">채택</em> <b>비트코인이 200일선 위일 때만 보유</b><br>2018년 이후 12.6배 (계속 보유는 2.1배). 기준을 100~300일로 바꿔도, 앞뒤 기간을 나눠도 계속 보유보다 나았음</p><p><em class="tg mid">참고</em> <b>고점보다 65% 넘게 하락</b><br>1년 뒤 78%가 상승, 중간값 +67%. 최악은 −69%. 겹치지 않는 사례는 6번 정도</p><p><em class="tg bad">탈락</em> <b>주봉 추세 "상승"</b><br>1년 뒤 중간값 −15%. "하락"일 때가 오히려 +22%</p><p><em class="tg bad">탈락</em> <b>이더리움이 비트코인보다 강함</b><br>강할 때 1년 뒤 −7%, 약할 때 +29%</p><p><em class="tg bad">탈락</em> <b>추세·비트코인·상대 강도가 모두 좋음</b><br>1년 뒤 중간값 −30%. 다 좋아 보일 때가 고점에 가까웠음</p><p>2018년 1월~2026년 12월 일별 종가, 매매 비용 0.1%, 세금 제외. 과거에 통한 규칙이 앞으로도 통한다는 보장은 없습니다.</p></details></section>
+<section class="card wide" id="flow"><h2>단기 · 중기 · 장기 흐름</h2><p class="dim">방향은 가격 추세로 판정하고, 옵션과 선물은 시장이 어디를 대비하는지 보여 줍니다. 1분마다 다시 계산합니다.</p><p class="vd" id="flV">–</p>
+<div class="fl" id="flB"></div>
+<div class="top" style="margin-top:24px"><h3 style="margin:0">행사가별 콜·풋 감마</h3><div class="seg" id="flS" role="group" aria-label="만기 구간"></div></div>
+<div class="lg" style="margin-top:10px"><span><i style="background:var(--b)"></i>풋</span><span><i style="background:var(--a)"></i>콜</span><span class="dim">단위: 백만 달러 (가격 1% 움직임당)</span></div>
+<svg id="flC" role="img" aria-label="행사가별 콜 감마와 풋 감마"></svg><p id="flG" style="margin-top:14px"></p>
+<details class="is"><summary>숫자 읽는 법</summary><p><b>옵션 예상 범위</b>: 옵션 가격에 담긴 변동성으로 계산한 폭입니다. 대략 세 번 중 두 번은 이 안에서 끝난다는 뜻이며 방향은 알려 주지 않습니다.</p><p><b>콜·풋이 몰린 가격</b>: 현재가 위에서 콜 감마가, 아래에서 풋 감마가 가장 큰 행사가입니다. 저항이나 지지가 될 수 있지만 보장되지 않습니다.</p><p><b>풋/콜 비율</b>: 1보다 크면 풋이 더 많습니다. 산 쪽인지 판 쪽인지는 알 수 없어 방향 판정에 쓰지 않습니다.</p><p><b>하락 대비 비용</b>: 같은 거리의 풋이 콜보다 얼마나 비싼지입니다(25델타 변동성 차이). +3 이상이면 하락 대비, −3 이하면 상승 기대로 봅니다.</p><p><b>선물 프리미엄</b>: 선물이 현물보다 비싼 정도를 1년 기준으로 바꾼 값입니다. 0% 아래면 약세, 8%를 넘으면 강세 쏠림으로 봅니다. 단기는 최근 7일 펀딩비 평균을 씁니다.</p><p>3, 0%, 8% 기준은 이 보드에서 정한 것이며 과거로 검증하지 않았습니다.</p></details></section>
 <section class="card"><h2>다음 고점은 어디까지?</h2><p class="dim">흰 선이 현재가입니다. 확률이 아니라 가정별 계산값입니다.</p><ul id="sc"></ul></section>
 <section class="card"><h2>과거 사이클과 비교</h2><p class="dim" id="cycP"></p>
 <div class="lg"><span><i style="background:var(--ink)"></i>지금</span><span><i style="background:var(--a)"></i>2018년 고점 이후</span><span><i style="background:var(--b)"></i>2021년 고점 이후</span></div>
@@ -125,11 +133,12 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 </main>
 <footer class="w"><details id="how"><summary>계산 방식과 출처</summary>
 <p>사이클 비교는 Coinbase 일봉으로 계산합니다. 과거 고점은 $1,420(2018년 1월 13일), $4,868(2021년 11월 10일), $4,956(2025년 8월 24일)이고, 과거 두 사이클은 2주 간격 종가입니다.</p>
-<p>감마는 Deribit 옵션마다 블랙-숄즈 감마 × 미결제약정 × 지수² × 1%로 구해 행사가별로 더한 값입니다. 콜과 풋을 모두 양수로 더하므로 딜러의 방향이나 반등을 뜻하지 않습니다.</p>
+<p>감마는 Deribit 옵션마다 블랙-숄즈 감마 × 미결제약정 × 지수² × 1%로 구해 행사가별로 더한 값입니다. 콜과 풋을 모두 양수로 더하므로 딜러의 방향이나 반등을 뜻하지 않습니다. 감마 전환 가격만 콜은 플러스, 풋은 마이너스로 놓고 따로 계산합니다.</p>
+<p>흐름 카드는 만기까지 9일 이내를 단기, 100일 이내를 중기, 그 뒤를 장기로 나눕니다. 예상 범위와 하락 대비 비용은 각 구간에서 미결제가 가장 큰 만기 기준입니다. 단기 추세는 5일선과 20일선으로 같은 방식의 네 조건을 씁니다.</p>
 <p>주간 σ 밴드는 직전 금요일 16:00(뉴욕) 무기한 선물 가격에 그때의 DVOL ÷ √52를 적용했습니다.</p>
 <p>종합 판단의 검증에는 Coin Metrics(2021년 3월 이전)와 Coinbase 가격을 썼습니다. 확률 범위는 2018년 이후와 2022년 말 이후 변동성, 평균 수익을 넣은 경우와 뺀 경우, 비슷한 낙폭의 과거 사례를 모두 포함합니다.</p>
 <p>추세는 확정된 봉만 쓰고, 네 조건 중 3개 이상 맞으면 상승, 1개 이하면 하락, 2개면 혼조로 표시합니다. 이 보드에서 정한 단순 규칙이며 검증된 매매 신호가 아닙니다.</p>
-<p>도미넌스는 CoinGecko 기준이며 사이트마다 계산 방식이 달라 1~3%p 차이가 날 수 있습니다. 출처: Deribit(옵션, DVOL), Coinbase(일봉, 시간봉), OKX(펀딩비). 시각은 모두 한국 시간입니다. 시그마레인지와는 관계없는 개인용 보드입니다.</p>
+<p>도미넌스는 CoinGecko 기준이며 사이트마다 계산 방식이 달라 1~3%p 차이가 날 수 있습니다. 출처: Deribit(옵션, 선물, DVOL), Coinbase(일봉, 시간봉), OKX(펀딩비). 시각은 모두 한국 시간입니다. 시그마레인지와는 관계없는 개인용 보드입니다.</p>
 </details>
 <p>투자 판단과 손실 책임은 본인에게 있습니다.</p></footer>
 <div id="tip" hidden></div>
@@ -161,6 +170,16 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
     return out;
   }
 
+  // [만기(무기한은 0), 가격, 미결제(USD)]
+  function parseFutures(rows) {
+    const out = [];
+    for (const f of rows) {
+      const m = /^ETH-(\d+)([A-Z]{3})(\d\d)$/.exec(f.instrument_name);
+      if ((m || f.instrument_name === 'ETH-PERPETUAL') && f.mark_price > 0) out.push([m ? Date.UTC(2000 + +m[3], MON[m[2]], +m[1], 8) : 0, f.mark_price, f.open_interest || 0]);
+    }
+    return out;
+  }
+
   // 직전 금요일 16:00 뉴욕 시각
   function weekBase(now) {
     const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
@@ -171,11 +190,12 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
   }
 
   async function fast(get, now) {
-    const [ix, op, hourly] = await Promise.all([
+    const [ix, op, hourly, fu] = await Promise.all([
       get(DB + 'get_index_price?index_name=eth_usd'),
       get(DB + 'get_book_summary_by_currency?currency=ETH&kind=option'),
-      candles(get, 'ETH-USD', 3600, 1, now)]);
-    return { at: now, spot: ix.result.index_price, options: parseOptions(op.result), hourly: hourly.map(r => [r[0], r[4]]) };
+      candles(get, 'ETH-USD', 3600, 1, now),
+      get(DB + 'get_book_summary_by_currency?currency=ETH&kind=future').catch(() => null)]); // 선택 항목
+    return { at: now, spot: ix.result.index_price, options: parseOptions(op.result), futures: fu ? parseFutures(fu.result) : null, hourly: hourly.map(r => [r[0], r[4]]) };
   }
 
   // 기준가: 금요일 16:00(뉴욕) 무기한 시가. 이 REST 주소는 브라우저 호출을 허용하지 않아 WebSocket을 쓰고, 그것도 안 되면 지수로 대신한다.
@@ -207,10 +227,12 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
     let funding = null;
     try { funding = +(await get('https://www.okx.com/api/v5/public/funding-rate?instId=ETH-USDT-SWAP')).data[0].fundingRate; } catch (e) { /* 선택 항목 */ }
     if (!Number.isFinite(funding)) funding = null;
+    let funding7 = null; // 8시간 펀딩비 최근 21회(7일) 평균
+    try { const h = (await get('https://www.okx.com/api/v5/public/funding-rate-history?instId=ETH-USDT-SWAP&limit=21')).data.map(x => +x.realizedRate); if (h.length > 10 && h.every(Number.isFinite)) funding7 = sum(h) / h.length; } catch (e) { /* 선택 항목 */ }
     return {
       base: known || { t: b, price: bp.price, src: bp.src, dvol: v0.result.data[0][1] },
       dvol: v90.result.data.map(r => [r[0], r[4]]),
-      eth, btc: btc.map(r => [r[0], r[4]]), funding
+      eth, btc: btc.map(r => [r[0], r[4]]), funding, funding7
     };
   }
 
@@ -322,7 +344,54 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
     return { ...r, hi: Math.max(...yr.map(b => b[2])), lo: Math.min(...yr.map(b => b[3])), ratio };
   }
 
-  const api = { fast, slow, basePrice, profile, expiries, sigma, mid, long, weekBase, sma, DAY, HOUR };
+  // 단기 추세: 일봉 5·20일선
+  function short(d) {
+    return trend(d.eth.filter(b => b[0] + DAY <= d.at), [5, 20], 3, (c, m) => [
+      { t: '종가가 5일선 위', ok: gt(c, m[5].v) }, { t: '종가가 20일선 위', ok: gt(c, m[20].v) },
+      { t: '5일선이 3일 전보다 높음', ok: gt(m[5].slope, 0) }, { t: '5일선이 20일선 위', ok: gt(m[5].v, m[20].v) }]);
+  }
+
+  const cdf = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), q = .3989423 * Math.exp(-z * z / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; };
+  const SPAN = { 단기: [0, 9 * DAY], 중기: [9 * DAY, 100 * DAY], 장기: [100 * DAY, Infinity] };
+
+  // 만기까지 남은 기간으로 나눈 옵션·선물 요약. 만기 2시간 이내는 값이 튀므로 뺀다.
+  function flow(d) {
+    const S = d.spot, live = d.options.filter(o => o[0] > d.at + 2 * HOUR && o[4] > 0), out = {};
+    for (const [name, [a, b]] of Object.entries(SPAN)) {
+      const os = live.filter(o => o[0] - d.at > a && o[0] - d.at <= b); if (!os.length) { out[name] = null; continue; }
+      const K = new Map(), E = new Map(), z = { C: 0, P: 0, vC: 0, vP: 0 };
+      for (const o of os) {
+        const k = K.get(o[1]) || { k: o[1], C: 0, P: 0, oC: 0, oP: 0 };
+        k[o[2]] += gamma(o, S, d.at); k['o' + o[2]] += o[3]; K.set(o[1], k);
+        z[o[2]] += o[3]; z['v' + o[2]] += o[6]; E.set(o[0], (E.get(o[0]) || 0) + o[3]);
+      }
+      const rows = [...K.values()].sort((x, y) => x.k - y.k), top = (f, g) => rows.filter(f).reduce((x, y) => !x || g(y) > g(x) ? y : x, null);
+      const call = top(r => r.k > S && r.C > 0, r => r.C), put = top(r => r.k < S && r.P > 0, r => r.P);
+      // 대표 만기: 이 구간에서 하루 넘게 남은 것 중 미결제가 가장 큰 만기
+      const far = [...E].filter(e => e[0] - d.at > DAY), ref = (far.length ? far : [...E]).reduce((x, y) => y[1] > x[1] ? y : x)[0];
+      const R = os.filter(o => o[0] === ref), F = R[0][5] || S, T = (ref - d.at) / YEAR;
+      const near = Math.min(...R.map(o => Math.abs(o[1] - F))), at = R.filter(o => Math.abs(o[1] - F) === near), atm = sum(at.map(o => o[4])) / at.length, sd = atm / 100 * Math.sqrt(T);
+      const delta = o => { const q = o[4] / 100 * Math.sqrt(T), n = cdf(Math.log(F / o[1]) / q + q / 2); return o[2] === 'C' ? n : n - 1; };
+      const q25 = (t, x) => { const c = R.filter(o => o[2] === t).map(o => [Math.abs(delta(o) - x), o[4]]).sort((m, n) => m[0] - n[0])[0]; return c && c[0] < .12 ? c[1] : null; };
+      const p = q25('P', -.25), c = q25('C', .25), fu = (d.futures || []).find(f => f[0] === ref);
+      out[name] = { ...z, rows, call: call && call.k, put: put && put.k, ref, atm, lo: F * Math.exp(-sd), hi: F * Math.exp(sd), skew: p && c ? p - c : null, basis: fu ? (fu[1] / S) ** (1 / T) - 1 : null };
+    }
+    // 딜러가 콜을 사고 풋을 판 상태라고 가정한 순감마가 0이 되는 가격 가운데 현재가에 가장 가까운 것
+    const net = s => sum(live.map(o => (o[2] === 'C' ? 1 : -1) * gamma([o[0], o[1], o[2], o[3], o[4], (o[5] || S) / S * s], s, d.at)));
+    let flip = null, pv = null; const st = S * .005;
+    for (let s = S * .7; s <= S * 1.3; s += st) { const v = net(s); if (pv !== null && (pv < 0) !== (v < 0)) { const x = s - st * Math.abs(v) / (Math.abs(v) + Math.abs(pv)); if (flip === null || Math.abs(x - S) < Math.abs(flip - S)) flip = x; } pv = v; }
+    out.net = net(S); out.flip = flip; out.perp = ((d.futures || []).find(f => !f[0]) || [])[2] || null;
+    return out;
+  }
+
+  // 옵션 가격에 담긴 확률: until 시점에 k보다 위에 있을 확률(변동성 기울기까지 반영하지 않은 근삿값)
+  function above(d, until, k) {
+    const ex = [...new Set(d.options.filter(o => o[4] > 0 && o[0] > d.at + DAY).map(o => o[0]))]; if (!ex.length || until <= d.at) return null;
+    const e = ex.reduce((a, b) => Math.abs(b - until) < Math.abs(a - until) ? b : a), R = d.options.filter(o => o[0] === e && o[4] > 0), n = R.reduce((a, b) => Math.abs(b[1] - k) < Math.abs(a[1] - k) ? b : a);
+    const q = n[4] / 100 * Math.sqrt((until - d.at) / YEAR); return { p: cdf(Math.log((R[0][5] || d.spot) / k) / q - q / 2), e };
+  }
+
+  const api = { short, flow, above, fast, slow, basePrice, profile, expiries, sigma, mid, long, weekBase, sma, DAY, HOUR };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.EthEngine = api;
 })(typeof self === 'object' ? self : this);
 </script>
@@ -444,7 +513,7 @@ const load = async u => { const r = await fetch(u + '?t=' + Math.floor(Date.now(
 async function news() {
 try { const d = await load('https://raw.githubusercontent.com/jhq317-alt/eth-board/data/news.json');
 $('nw').replaceChildren(...d.items.slice(0, 10).map(n => { const li = el('li'); li.append(link(n.u, n.t), el('span', 'dim', n.c + ' · ' + n.s + ' · ' + ago(n.at))); return li; }));
-$('nwS').textContent = ago(d.at) + '에 확인 · 약 30분마다 자동으로 모읍니다.' + (Date.now() - d.at > 6 * 36e5 ? ' 갱신이 늦어지고 있습니다.' : ''); } catch (e) { if (!$('nw').children.length) $('nwS').textContent = '뉴스를 받지 못했습니다. 새로고침을 눌러 주세요.'; }
+$('nwS').textContent = ago(d.at) + '에 확인 · 자동 수집이며 보통 몇 시간 간격입니다.' + (Date.now() - d.at > 6 * 36e5 ? ' 갱신이 늦어지고 있습니다.' : ''); } catch (e) { if (!$('nw').children.length) $('nwS').textContent = '뉴스를 받지 못했습니다. 새로고침을 눌러 주세요.'; }
 try { const d = await load('issues.json'), open = new Set([...document.querySelectorAll('#isL details[open]')].map(x => x.dataset.t)), k = { 악재: 'bad', 호재: 'good', 관찰: 'mid' };
 $('isS').textContent = d.summary + ' 항목을 누르면 설명이 나옵니다.';
 $('isL').replaceChildren(...d.items.map(n => { const x = el('details', 'is'), h = el('summary'), p = el('p', '', n.text + ' '); x.dataset.t = n.title; x.open = open.has(n.title); h.append(el('em', k[n.tag] || 'mid', n.tag), n.title); p.append(link(n.url, '출처: ' + n.src)); x.append(h, p); return x; }));
@@ -572,6 +641,32 @@ function levels() {
   table('lv', ['가격', '현재가 대비', '주간 σ', '감마 비중'], [...P.above].reverse().map(row).concat([[`현재가 ${n0(D.spot)}`, '', sg(S.now), '']], P.below.map(row)));
   drawMain(P); return P;
 }
+const BADGE = { 상승: 'good', 하락: 'bad', 혼조: 'mid' }; let W0 = null, fs = '단기';
+// 옵션(하락 대비 비용)과 선물(프리미엄)이 어느 쪽에 기울었는지
+const lean = (k, f) => { const v = [f.skew, k === '단기' ? D.funding7 == null ? null : D.funding7 * 1095 : f.basis], n = (v[0] == null ? 0 : v[0] >= 3 ? -1 : v[0] <= -3 ? 1 : 0) + (v[1] == null ? 0 : v[1] < 0 ? -1 : v[1] > .08 ? 1 : 0); return { t: v[0] == null && v[1] == null ? '자료 없음' : n < 0 ? '하락 대비' : n > 0 ? '상승 기대' : '중립', prem: v[1] }; };
+function flowCard() {
+  const T = { 단기: E.short(D), 중기: M, 장기: L }, F = W0, sub = { 단기: '약 1주', 중기: '약 1~3개월', 장기: '3개월 이상' }, ks = Object.keys(T);
+  const same = ks.every(k => T[k].state === T.단기.state), josa = { 상승: '상승', 하락: '하락', 혼조: '엇갈림' };
+  $('flV').textContent = same ? `단기, 중기, 장기가 모두 ${josa[T.단기.state]}입니다.` : `단기는 ${josa[T.단기.state]}, 중기는 ${josa[T.중기.state]}, 장기는 ${josa[T.장기.state]}입니다.` + (T.단기.state === '상승' && T.장기.state === '하락' ? ' 큰 하락 추세 안의 반등일 수 있습니다.' : T.단기.state === '하락' && T.장기.state === '상승' ? ' 큰 상승 추세 안의 조정일 수 있습니다.' : '');
+  $('flB').innerHTML = ks.map(k => {
+    const f = F[k], t = T[k], key = { 단기: ['20일선', t.lines[1].v], 중기: ['50일선', M.lines[1].v], 장기: ['50주선', L.lines[2].v] }[k], hd = `<h3><span>${k} <small class="dim">${sub[k]}</small></span><span class="${BADGE[t.state]}">${josa[t.state]}</span></h3>`;
+    const say = `가격 추세 조건 4개 중 ${t.yes}개 충족. ${key[0]} ${n0(key[1])}${D.spot >= key[1] ? ' 위에 있습니다.' : `까지 ${((key[1] / D.spot - 1) * 100).toFixed(1)}% 남았습니다.`}`;
+    if (!f) return `<div>${hd}<p>${say}</p><p class="dim">이 구간의 옵션 자료가 없습니다.</p></div>`;
+    const l = lean(k, f), li = [['옵션·선물 분위기', l.t], [`예상 범위 (${ymd(f.ref)}까지)`, `${n0(f.lo)}~${n0(f.hi)}`], ['콜이 몰린 가격 (위)', f.call ? `${n0(f.call)} (${pc(f.call / D.spot - 1)})` : '–'], ['풋이 몰린 가격 (아래)', f.put ? `${n0(f.put)} (${pc(f.put / D.spot - 1)})` : '–'],
+      ['풋/콜 미결제', f.C ? (f.P / f.C).toFixed(2) : '–'], ['풋/콜 24시간 거래', f.vC ? (f.vP / f.vC).toFixed(2) : '–'], ['하락 대비 비용', f.skew == null ? '–' : (f.skew > 0 ? '+' : f.skew < 0 ? '−' : '') + Math.abs(f.skew).toFixed(1) + '%p'], [k === '단기' ? '펀딩비 7일 평균 (연)' : '선물 프리미엄 (연)', pc(l.prem)]];
+    return `<div>${hd}<p>${say}</p><ul>${li.map(x => `<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul></div>`;
+  }).join('');
+  $('flG').textContent = (F.flip == null ? '현재가 위아래 30% 안에서 감마 전환 가격을 찾지 못했습니다.' : `감마 전환 가격은 약 ${n0(F.flip)}(${pc(F.flip / D.spot - 1)})이고, 현재는 ${F.net > 0 ? '플러스 감마라 옵션 헤지가 가격 움직임을 줄이는 쪽' : '마이너스 감마라 옵션 헤지가 가격 움직임을 키우는 쪽'}일 수 있습니다.`) + ' 딜러가 콜을 사고 풋을 팔았다는 흔한 가정으로 계산했으며, 실제 딜러 포지션은 공개되지 않습니다.' + (F.perp ? ` Deribit 무기한 선물 미결제는 ${(F.perp / 1e8).toFixed(1)}억 달러입니다.` : '');
+}
+function flowChart() {
+  const svg = $('flC'), W = svg.clientWidth, f = W0 && W0[fs]; if (!W) return; if (!f) { svg.innerHTML = ''; svg.setAttribute('height', 0); return; }
+  const w = { 단기: .16, 중기: .4, 장기: .7 }[fs], rs = f.rows.filter(r => Math.abs(r.k / D.spot - 1) <= w && r.C + r.P > 0).sort((a, b) => b.C + b.P - a.C - a.P).slice(0, 14).sort((a, b) => b.k - a.k);
+  const h = 26, i0 = rs.filter(r => r.k > D.spot).length, H = (rs.length + 1) * h + 4, mid = W / 2, g = 34, room = W / 2 - g - 4, max = Math.max(...rs.map(r => Math.max(r.C, r.P)), 1), y = i => i * h + 4, m = v => v >= 5e4 ? (v / 1e6).toFixed(1) : '';
+  svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const bar = v => Math.max(1, v / max * (room - 32));
+  svg.innerHTML = rs.map((r, i) => { const yy = y(i >= i0 ? i + 1 : i), a = bar(r.P), b = bar(r.C); return `<rect x="${mid - g - a}" y="${yy + 4}" width="${a}" height="16" rx="3" fill="var(--b)"/><rect x="${mid + g}" y="${yy + 4}" width="${b}" height="16" rx="3" fill="var(--a)"/><text class="k" x="${mid}" y="${yy + 17}" text-anchor="middle">${n0(r.k)}</text><text x="${mid - g - a - 5}" y="${yy + 17}" text-anchor="end">${m(r.P)}</text><text x="${mid + g + b + 5}" y="${yy + 17}">${m(r.C)}</text>`; }).join('') +
+    `<line x1="0" x2="${W}" y1="${y(i0) + 12}" y2="${y(i0) + 12}" stroke="var(--dim)" stroke-dasharray="4 4"/><rect x="${mid - 58}" y="${y(i0) + 1}" width="116" height="22" rx="4" fill="var(--ink)"/><text x="${mid}" y="${y(i0) + 17}" text-anchor="middle" style="fill:var(--bg);font-weight:600">현재가 ${n0(D.spot)}</text>`;
+}
 function trendBlock(T, n, unit, names) {
   $('k' + n).innerHTML = T.checks.map(c => `<li><span>${c.t}</span><b>${c.ok ? '예' : '아니요'}</b></li>`).join('');
   table('t' + n, ['기준선', '값', '종가와 거리', `${unit === '일' ? '20일' : '4주'} 기울기`], T.lines.map(l => [l.n + unit + '선', n0(l.v), pc(l.gap), pc(l.slope)]));
@@ -580,7 +675,7 @@ const COL = ['var(--ink)', 'var(--a)', 'var(--b)', 'var(--c)'];
 const series = (T, ns, unit, name) => [{ n: name, c: COL[0], a: T.bars.map(b => [b[0], b[4]]) }, ...ns.map((k, i) => ({ n: k + unit + '선', c: COL[i + 1], a: T.bars.map((b, j) => [b[0], T.ma[k][j]]) }))];
 function charts() {
   if (!D) return;
-  levels();
+  flowChart(); levels();
   const cut = (ss, n) => ss.map(s => ({ ...s, pts: s.a.slice(-n) }));
   const a = cut(series(M, [20, 50, 200], '일', '종가'), r2), b = cut(series(L, [20, 50, 200], '주', '주봉 종가'), r3);
   legend('l2', a); legend('l3', b);
@@ -590,7 +685,7 @@ function charts() {
   lines('c5', 220, [{ n: 'DVOL', c: COL[1], pts: D.dvol }], { fmt: v => v.toFixed(0), date: t => kst(t, p2) });
 }
 function render() {
-  M = E.mid(D); L = E.long(D); S = E.sigma(D); X = E.expiries(D);
+  M = E.mid(D); L = E.long(D); S = E.sigma(D); X = E.expiries(D); W0 = E.flow(D);
   const day = [...D.hourly].reverse().find(r => r[0] <= D.at - 25 * E.HOUR + 6e4) || D.hourly[0];
   $('px').textContent = '$' + n0(D.spot);
   $('chg').textContent = `24시간 ${pc(D.spot / day[1] - 1)}` + (D.funding == null ? '' : ` · 펀딩비 ${pc(D.funding, 4)}`);
@@ -626,14 +721,16 @@ function render() {
   table('t4', ['가격', '의미', '주봉 종가', '현재가 대비'], R.levels.map(([k, t]) => [`<b>${n0(k)}</b>`, esc(t), L.close >= k ? '위' : '아래', pc(k / D.spot - 1)]));
   $('t4d').textContent = `${R.levelsDate} 주간 점검에서 정한 값이라 자동으로 바뀌지 않습니다.`;
   R.views.forEach((v, i) => {
-    const old = D.at - Date.parse(v.date) > 8 * DAY;
-    $('v' + i).innerHTML = `<h3>${esc(v.name)} 전망${old ? '<span class="tag">8일 넘게 지남</span>' : ''}</h3>` + v.rows.map(r => `<div class="pr"><span>${esc(r[0])}</span><span><i style="width:${+r[1]}%"></i></span><span>${+r[1]}%</span><span>${esc(r[2])}</span></div>`).join('') + `<p class="dim">${esc(v.date)} 작성, ${esc(v.until)}까지. 주관적 추정이며 검증된 예측이 아닙니다.</p>`;
+    const old = D.at - Date.parse(v.date) > 8 * DAY, num = (x, f) => +((String(x).replace(/,/g, '').match(/\d+/) || [])[0]) || f;
+    const kU = num(v.rows[0][2]), kD = num(v.rows[2][2].split('~').pop()), end = Date.parse(v.until), a = kU && E.above(D, end, kU), b = kD && E.above(D, end, kD);
+    const opt = a && b ? `<p>옵션 가격으로 계산하면 ${esc(v.until)}에 ${n0(kU)} 위 <b>${share(a.p)}</b>, ${n0(kD)}~${n0(kU)} <b>${share(b.p - a.p)}</b>, ${n0(kD)} 아래 <b>${share(1 - b.p)}</b>입니다 (${ymd(a.e)} 만기 변동성, 자동 계산).</p>` : '';
+    $('v' + i).innerHTML = `<h3>${esc(v.name)} 전망${old ? '<span class="tag">8일 넘게 지남</span>' : ''}</h3>` + v.rows.map(r => `<div class="pr"><span>${esc(r[0])}</span><span><i style="width:${+r[1]}%"></i></span><span>${+r[1]}%</span><span>${esc(r[2])}</span></div>`).join('') + opt + `<p class="dim">${esc(v.date)} 작성, ${esc(v.until)}까지. 주관적 추정이며 검증된 예측이 아닙니다.</p>`;
   });
   $('exT').textContent = `${md(big.t)} 만기에 감마의 ${share(big.share)}가 몰려 있습니다`;
   table('et', ['만기 (17:00)', '미결제 ETH', '풋/콜', '감마 비중', '맥스페인', '등가격 IV'], X.map(e => [ymd(e.t), n0(e.oi), e.pc == null ? '–' : e.pc.toFixed(2), share(e.share), n0(e.maxPain), e.atm == null ? '–' : e.atm.toFixed(0) + '%']));
   const dv = D.dvol.map(r => r[1]), now = dv.at(-1);
   $('dvT').textContent = `DVOL ${now.toFixed(1)} · 90일 범위 ${Math.min(...dv).toFixed(0)}~${Math.max(...dv).toFixed(0)}`;
-  charts(); status();
+  flowCard(); charts(); status();
   try { window.EthCycle(D, M, L, S, R); window.EthMarket(D, L, R); } catch (e) { console.error(e); }
 }
 
@@ -664,11 +761,13 @@ function seg(id, list, cur, set) {
   $(id).innerHTML = list.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join('');
   $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of $(id).children) x.setAttribute('aria-pressed', x === b); set(+b.dataset.v); charts(); };
 }
+$('flS').innerHTML = ['단기', '중기', '장기'].map(k => `<button type="button" aria-pressed="${k === fs}">${k}</button>`).join('');
+$('flS').onclick = e => { const b = e.target.closest('button'); if (!b) return; fs = b.textContent; for (const x of $('flS').children) x.setAttribute('aria-pressed', x === b); flowChart(); };
 seg('r2', [[90, '3개월'], [180, '6개월'], [365, '1년']], r2, v => { r2 = v; store.set('r2', v); });
 seg('r3', [[52, '1년'], [104, '2년'], [208, '4년']], r3, v => { r3 = v; store.set('r3', v); });
 $('ex').onchange = e => { ex = e.target.value; levels(); };
 $('re').onclick = () => refresh(true);
-let rz; const sizeObs = new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(charts, 80); }); sizeObs.observe($('c1'));
+let rz; const sizeObs = new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(charts, 80); }); sizeObs.observe($('c1')); sizeObs.observe($('flB'));
 (async () => {
   const local = async (id, f) => $(id) ? JSON.parse($(id).textContent) : get(f);
   try { [D, R] = await Promise.all([local('snap', 'data.json'), local('rev', 'review.json')]); render(); } catch (e) { $('err').hidden = false; $('err').textContent = '저장된 시세를 읽지 못했습니다.'; return; }
