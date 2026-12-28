@@ -75,6 +75,11 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 @media(max-width:900px){.fl{grid-template-columns:minmax(0,1fr)}}
 #more>summary{padding:0}#more[open]>summary{padding-bottom:14px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}main.w{padding-inline:12px}.card,section.card{padding:18px 16px}}
+#lad{display:grid;gap:4px;margin-top:12px}
+.lv{display:grid;grid-template-columns:2.4em 5em 3.8em minmax(0,1fr);gap:8px;align-items:center;padding:4px 12px;border-radius:8px;min-height:46px}
+.lv b{font-size:24px;line-height:1.2;font-weight:600}.lv span{font-size:15px}.lv i{display:block;height:11px;border-radius:0 4px 4px 0;background:var(--k)}.lv em{font-style:normal;font-size:13px;font-weight:600;display:block;line-height:1.3}
+.up{--k:var(--b)}.dn{--k:var(--a)}.up,.dn{background:color-mix(in srgb,var(--k) 16%,var(--bg))}.up.hot,.dn.hot{background:color-mix(in srgb,var(--k) 38%,var(--bg))}.hot b{font-size:28px}
+.cur-p{background:var(--ink);color:var(--bg)}#far{margin-top:14px}#far small{display:block;color:var(--dim);font-size:13px;line-height:1.4}#far b{font-size:18px;font-weight:600}
 </style></head><body>
 <main class="w">
 <div class="grid"><section class="card">
@@ -84,6 +89,8 @@ main{padding-block:16px;display:grid;gap:16px}.grid{display:grid;grid-template-c
 <p id="say"></p>
 <div class="gg"><i id="gd"></i></div><div class="gt"><span id="gl"></span><span id="gr"></span></div>
 <div class="tiles" id="tiles"></div></section>
+<section class="card" id="sr"><h2 id="srT">지지와 저항</h2><div id="lad"></div>
+<p class="dim" style="margin:10px 0 0">단기 후보입니다. 막대는 그 가격에 몰린 옵션 감마(콜+풋)의 크기이며, 지지나 저항이 된다는 보장은 없습니다.</p><table id="far"></table></section>
 <section class="card"><div class="top"><h2>가격 흐름</h2><div class="seg" id="pr" role="group" aria-label="기간"><button type="button" data-d="90" aria-pressed="false">3개월</button><button type="button" data-d="365" aria-pressed="true">1년</button><button type="button" data-d="3000" aria-pressed="false">전체</button></div></div>
 <p class="dim" id="pcV">차트를 누르면 그날 가격이 나옵니다</p><svg id="pc" role="img" aria-label="이더리움 가격과 저점, 추세 전환 기준, 전고점"></svg></section>
 <section class="card"><h2>종합 판단</h2><p class="vd" id="vd">–</p><ul id="ckL" class="ck2"></ul>
@@ -447,6 +454,10 @@ const H = W < 560 ? 270 : 430, R = 62, B = 26, T = 12, v = p.map(q => q[1]).conc
 const t0 = p[0][0], t1 = Z.D.at, x = t => (t - t0) / (t1 - t0) * (W - R), y = n => T + (hi - n) / (hi - lo) * (H - T - B);
 let h = '', used = [];
 for (let i = 0; i < 4; i++) { const t = t0 + (i + .5) / 4 * (t1 - t0), d = new Date(t); h += tx(x(t), H - 6, days > 200 ? String(d.getUTCFullYear()).slice(2) + '.' + (d.getUTCMonth() + 1) : (d.getUTCMonth() + 1) + '/' + d.getUTCDate(), 'middle'); }
+if (days <= 90) { // 3개월 보기에만 핵심 지지·저항선을 긋는다
+const A = EthEngine.profile(Z.D), top = r => r.length ? r.reduce((a, b) => b.g > a.g ? b : a) : null;
+[[top(A.above), '저항', 'var(--b)', -6], [top(A.below), '지지', 'var(--a)', 16]].forEach(l => { if (!l[0] || l[0].k < lo || l[0].k > hi) return; const yy = y(l[0].k); h += '<line x1="0" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + l[2] + '" stroke-width="2.5"/>' + tx(4, yy + l[3], l[1] + ' ' + Math.round(l[0].k).toLocaleString('en-US'), 'start', 1); });
+}
 const q = p.map(a => [x(a[0]), y(a[1])]);
 h += '<path d="M0 ' + (H - B) + 'L' + q.map(a => a[0].toFixed(1) + ' ' + a[1].toFixed(1)).join('L') + 'L' + (W - R) + ' ' + (H - B) + 'Z" fill="var(--a)" opacity=".12"/>' + path(q, 'var(--a)', 2.2);
 [[Z.D.spot, '현재', 'var(--ink)'], [Z.low, '저점', 'var(--r)'], [Z.turn, '전환', 'var(--b)'], [Z.ath, '전고점', 'var(--c)']].forEach(l => {
@@ -657,6 +668,18 @@ function drawMain(P) {
 
 // ---------- 표와 문장 ----------
 const table = (id, head, rows) => $(id).innerHTML = `<thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const strong = r => r.length ? r.reduce((a, b) => b.g > a.g ? b : a) : null;
+function ladder(P) {
+  const all = [...P.above, ...P.below], mx = Math.max(...all.map(r => r.g), 1), su = strong(P.above), sd = strong(P.below);
+  const row = (r, u) => `<div class="lv ${u ? 'up' : 'dn'}${r === su || r === sd ? ' hot' : ''}"><span>${u ? '저항' : '지지'}</span><b>${n0(r.k)}</b><span>${pc(r.k / D.spot - 1)}</span><span>${r === su || r === sd ? '<em>가장 큼</em>' : ''}<i style="width:${Math.max(4, r.g / mx * 100)}%"></i></span></div>`;
+  $('lad').innerHTML = [...P.above].reverse().map(r => row(r, true)).join('') + `<div class="lv cur-p"><span>현재</span><b>${n0(D.spot)}</b></div>` + P.below.map(r => row(r, false)).join('');
+  $('srT').textContent = su && sd ? `위는 ${n0(su.k)}, 아래는 ${n0(sd.k)}` + ('013678'.includes(String(sd.k).slice(-1)) ? '이 핵심입니다' : '가 핵심입니다') : '지지와 저항';
+  // 중기·장기: 기준선 가운데 현재가에서 가장 가까운 위·아래
+  const pick = (c, up) => { const f = c.filter(x => x[0] && (up ? x[0] > D.spot : x[0] <= D.spot)).sort((a, b) => up ? a[0] - b[0] : b[0] - a[0])[0]; return f ? `<b>${n0(f[0])}</b> ${pc(f[0] / D.spot - 1)}<small>${esc(f[1])}</small>` : '없음'; };
+  const m = [[M.boxHi, '30일 종가 최고'], [M.boxLo, '30일 종가 최저'], ...M.lines.map(l => [l.v, l.n + '일선'])];
+  const g = [...R.levels.map(l => [l[0], '주봉 점검 레벨']), ...L.lines.map(l => [l.v, l.n + '주선'])];
+  table('far', ['기간', '가까운 지지', '가까운 저항'], [['중기', pick(m, false), pick(m, true)], ['장기', pick(g, false), pick(g, true)]]);
+}
 const share = v => Math.round(v * 100) + '%';
 
 function levels() {
@@ -769,7 +792,7 @@ function render() {
   const oh = opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join(''); if (oh !== exHtml) { exHtml = oh; $('ex').innerHTML = oh; } $('ex').value = ex;
 
   // 현시점 분석: 화면의 숫자로만 만든 문장
-  const A = E.profile(D), hot = r => r.length ? r.reduce((a, b) => b.g > a.g ? b : a) : null, dn = hot(A.below), up = hot(A.above);
+  const A = E.profile(D), dn = strong(A.below), up = strong(A.above); ladder(A);
   const an = Math.abs(S.now), both = M.state === L.state;
   $('sumT').textContent = both ? { 하락: '중기와 장기 모두 하락 추세입니다', 상승: '중기와 장기 모두 상승 추세입니다', 혼조: '중기와 장기 모두 방향이 엇갈립니다' }[M.state] : `중기는 ${M.state}, 장기는 ${L.state}입니다`;
   const m20 = M.lines[0], m200 = M.lines[2], l50 = L.lines[2], turn = R.levels[0][0];
