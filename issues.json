@@ -47,9 +47,9 @@
   {
    "tag": "관찰",
    "title": "스테이킹 인출 대기와 리도 운영사 침해",
-   "text": "12월 25일 리도는 운영사 런치노드의 전산망이 침해돼 이 회사가 맡은 검증인을 모두 정리한다고 밝혔습니다. 대상은 약 18만 5천 ETH이고(blockchainreporter 보도), 검증 키가 유출된 흔적은 없습니다. 대부분은 약 20일에 걸쳐 다른 운영사로 옮겨져 바로 매도 물량이 되는 것은 아닙니다. 이와 별도로 12월 25일 낮 기준 약 131만 ETH가 약 24일의 인출 대기에 있어(validatorqueue.com 집계), 풀리는 물량 일부가 매도로 이어질 수 있습니다.",
-   "url": "https://research.lido.fi/t/security-disclosure-launchnodes-precautionary-exits/12340",
-   "src": "리도 공식 포럼"
+   "text": "리도는 운영사 런치노드의 전산망이 침해돼 이 회사가 맡은 검증인을 모두 정리하고 있습니다. 26일 발표 기준 대상은 25만 9,596 ETH이며(Blockonomi 보도), 검증 키가 유출된 흔적은 없고 대부분 약 17일에 걸쳐 다른 운영사로 옮겨져 바로 매도 물량이 되는 것은 아닙니다. 전체 인출 대기는 26일 약 123만 ETH, 약 22일로 한 주 전보다 17% 줄었지만(Bitcoinist 보도), 풀리는 물량 일부는 매도로 이어질 수 있습니다.",
+   "url": "https://blockonomi.com/lido-to-exit-1144-validators-holding-259596-eth-after-launchnodes-breach/",
+   "src": "Blockonomi"
   },
   {
    "tag": "관찰",
@@ -68,9 +68,9 @@
   {
    "tag": "호재",
    "title": "미국 스테이블코인 규칙 1월 18일 시행",
-   "text": "미국 스테이블코인법(GENIUS)과 은행 감독 당국(OCC·FDIC)의 최종 규칙이 2027년 1월 18일 시행됩니다. 발행 기준이 분명해져 쓰임이 늘면, 스테이블코인이 오가는 이더리움에도 장기적으로 도움이 될 수 있습니다. 다만 늘어난 거래를 다른 네트워크가 가져갈 수도 있습니다.",
-   "url": "https://www.tokenpost.kr/news/policy/460732",
-   "src": "토큰포스트"
+   "text": "미국 스테이블코인법(GENIUS)과 은행 감독 당국(OCC·FDIC)의 최종 규칙이 2027년 1월 18일 시행됩니다(FDIC 규칙은 Cooley 정리). 발행 기준이 분명해져 쓰임이 늘면, 스테이블코인이 오가는 이더리움에도 장기적으로 도움이 될 수 있습니다. 다만 자금세탁 방지 규칙은 아직 확정되지 않았고, 늘어난 거래를 다른 네트워크가 가져갈 수도 있습니다.",
+   "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html",
+   "src": "미국 통화감독청(OCC)"
   }
  ]
 }
