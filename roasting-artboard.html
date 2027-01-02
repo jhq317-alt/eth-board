@@ -41,14 +41,14 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
 </style>
 <style>
 header .in{display:block}.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
-#find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:10px;align-items:stretch}#find label{grid-column:1/-1;color:#fff;font-size:14px}#find textarea{color:var(--ink);min-height:48px;margin:0;resize:vertical}#find button{min-width:130px}#fst{margin-top:8px;font-size:15px;color:#fff}
+#find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:10px;align-items:stretch}#find label{grid-column:1/-1;color:#fff;font-size:14px}#find textarea{color:var(--ink);min-height:48px;margin:0;resize:vertical}#find button{min-width:130px}#cand{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#cand:empty{display:none}#cand p{flex-basis:100%;font-size:14px}#cand button{min-height:44px;padding:6px 12px;text-align:start;font-size:14px;line-height:1.3;border-color:#ffffff88;background:#ffffff18;color:#fff}#cand button small{display:block;font-size:13px;opacity:.85}#cand button[aria-pressed=true]{background:#fff;color:#1c4835}#fst a{color:#fff}#fst{margin-top:8px;font-size:15px;color:#fff}
 @media(max-width:560px){#find button{min-width:0}}
 #info{margin-top:4px}#fst:empty,#pcts:empty,#sample:empty,#warn:empty{display:none}#info .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 20px;margin:14px 0}@media(max-width:600px){#info .facts{grid-template-columns:1fr 1fr}}#info .facts span{display:block;font-size:14px;color:var(--mute)}#info .facts b{font-weight:600}#info .none{color:var(--mute);font-weight:400}
 #comps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#comps>div{display:flex;border:1px solid var(--line);border-radius:6px;align-items:center}#comps>div.on{border:2px solid var(--ink)}#comps>div button{border:0;background:none;padding:8px 12px;text-align:start}#comps input{width:62px;border:0;border-inline-start:1px solid var(--line);border-radius:0;text-align:end;padding-inline:6px}
 #rec{margin:12px 0 4px;font-size:16px}#rec b{color:var(--hot)}#pts small{display:block;font-size:13px;line-height:1.2;font-weight:400}#pts{align-items:stretch}#pts button{flex:1 1 100px;padding-inline:8px}
 </style>
 <header><div class="in"><div class="top"><h1>생두 프로파일 아트보드</h1><div class="row"><button id="new">새로 시작</button><button id="save" class="w">이 프로파일 저장</button><span id="saved" role="status"></span></div></div>
-<form id="find"><label for="q">생두 이름·농장·판매 설명 (블렌드는 비율까지)</label><textarea id="q" rows="1" placeholder="예: 엘 파라이소 리치"></textarea><button class="w" id="fgo">정보 찾기</button></form><div id="fst" role="status"></div></div></header>
+<form id="find"><label for="q">생두 이름·농장·판매 설명 (블렌드는 비율까지)</label><textarea id="q" rows="1" placeholder="예: 엘 파라이소 리치"></textarea><button class="w" id="fgo">정보 찾기</button></form><div id="fst" role="status"></div><div id="cand"></div></div></header>
 <section id="work"><div class="in"><div id="info" hidden></div>
 <div class="row" id="kinds" role="group" aria-label="싱글 또는 블렌드" style="margin:8px 0 12px"></div><div id="comps"></div><p id="pcts" class="sub" style="margin:-4px 0 12px"></p></div><div class="in work">
 <form id="form" autocomplete="off">
@@ -533,9 +533,45 @@ function put(L){const old=bean().inp,H=L.map(x=>take(x,old));H.forEach((h,i)=>{i
  if(H.length>1){const given=L.every(x=>num(x.pct,0)>0);H.forEach((h,i)=>h.pct=given?num(L[i].pct,0):Math.floor(100/H.length)+(i<100%H.length?1:0));S.kind='blend';S.tab='blend';S.beans=H;S.i=0;S.mix=hold(null)}
  else{H[0].pct=bean().pct;S.beans[S.i]=H[0]}
  Object.assign(S,{ex:false,ai:[],rat:[],cur:null,defs:[],score:'',memo:''});fill();up();return H.length}
+// ---- 판매처 조회: 국내 생두 통합 사이트(greenbean.space)의 공개 상품 페이지를 읽기 서비스(r.jina.ai)로 불러온다
+const GB='https://greenbean.space/beans';let CAND=[];
+async function readPage(u,sig){const c=new AbortController(),t=setTimeout(()=>c.abort(),35000),f=()=>c.abort();sig?.addEventListener('abort',f);
+ try{const r=await fetch('https://r.jina.ai/'+u,{signal:c.signal});if(r.status===429)throw{code:'busy'};if(!r.ok)throw{code:'net'};const x=await r.text();if(/^Warning: Target URL returned error/m.test(x))throw{code:'net'};return x}
+ catch(e){if(sig?.aborted)throw{code:'cancelled'};throw e?.code==='busy'||e?.code==='net'?e:{code:'net'}}finally{clearTimeout(t);sig?.removeEventListener('abort',f)}}
+const unesc=t=>t.replace(/\\([\[\]()*_#|~.-])/g,'$1').replace(/\s+/g,' ').trim();
+function listOf(x){const M=new Map();for(const m of x.matchAll(/\[(?:!\[Image \d+(?:: ((?:\\.|[^\]\\])*))?\]\([^)]*\))?((?:\\.|[^\]\\])*)\]\(https:\/\/greenbean\.space\/beans\/([0-9a-f-]{36})\)/g)){if(M.has(m[3]))continue;const[p,...r]=m[2].split('###'),rest=unesc(r.join(' ')),name=unesc(m[1]||rest.slice(0,60));if(!name)continue;
+ M.set(m[3],{id:m[3],name,shop:unesc(p).replace(/^(할인[^ ]*( \d+%↓)?|품절|NEW)\s*/g,'').trim(),line:rest.startsWith(name)?rest.slice(name.length).trim():rest})}return[...M.values()]}
+function wordsOf(q){return q.split('\n')[0].replace(/\[[^\]]*\]/g,' ').replace(/\d+(\.\d+)?\s*(%|kg|g)(?![a-z])/gi,' ').replace(/생두|원두|커피$/g,' ').replace(/[+,/()·:]/g,' ').split(/\s+/).filter(Boolean)}
+const isProc=w=>PR.some(p=>p[1].test(w))||/^G\d$|^AA$|^AB$|^SHB$|^\d{4}$/i.test(w),isLand=w=>!!hit(w,CT);
+// 그대로 찾고, 없으면 가공·등급, 국가 순으로 낱말을 덜어 다시 찾는다
+function tries(q){const w=wordsOf(q),a=w.filter(x=>!isProc(x)),b=a.filter(x=>!isLand(x)),T=[w,a,b,b.length>1?[b.slice().sort((x,y)=>y.length-x.length)[0]]:[]].map(x=>x.join(' ')).filter(x=>x.length>1);return[...new Set(T)].slice(0,4)}
+async function search(q,sig){const T=tries(q);for(let i=0;i<T.length;i++){const L=listOf(await readPage(GB+'?q='+encodeURIComponent(T[i]),sig));if(L.length)return{L:L.slice(0,12),exact:i===0}}return{L:[],exact:false}}
+function detailOf(x,c){const body=x.replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[((?:\\.|[^\]\\])*)\]\([^)]*\)/g,' $1 '),a=body.search(/(^|\n)\s*산지\s/),e=body.indexOf('## 가격',a<0?0:a),t=unesc(a<0?'':body.slice(a,e<0?a+1500:e));if(!t)return null;
+ const K=['산지','농장','생산자','품종','가공','해발','수확','등급','수분','밀도','스크린','입고','등록','공급처 표현'],F={},P=[];let at=0;for(const k of K){const m=new RegExp('(^|\\s)'+k+'\\s').exec(t.slice(at));if(m){const i=at+m.index;P.push([k,i,i+m[0].length]);at=i+m[0].length}}
+ P.forEach((p,i)=>F[p[0]]=t.slice(p[2],P[i+1]?.[1]??t.length).trim());
+ const title=unesc((x.match(/^Title:\s*(.*)$/m)?.[1]||c.name).replace(/\s*\|\s*GREENBEAN SPACE.*$/,'')),[land,...rg]=(F['산지']||'').split(','),region=rg.join(',').trim(),ct=hit(land||'',CT),o=O.find(o=>o[0]===ct?.c),R=region&&hit(region,RG.filter(r=>!ct||r.c===ct.c));
+ const am=(F['해발']||'').replace(/,/g,'').match(/(\d{3,4})(?:\D+(\d{3,4}))?/),lo=am&&+am[1],hi=am&&+(am[2]||am[1]),pv=F['가공']||'',proc=PR.find(p=>p[1].test(title+' '+pv))?.[0]||(/특수/.test(pv)?'ferm':null),farm=(F['농장']||'').slice(0,80);
+ const day=(F['입고']||F['등록']||'').match(/\d{4}년 \d+월/)?.[0],nt=(F['공급처 표현']||'').replace(/원두 글로 맞춘.*$/,'').trim();
+ return{name:title.replace(/^\[[^\]]*\]\s*/,''),country:ct?.c||land.trim(),region:region.slice(0,80),farm:farm||(F['생산자']||'').slice(0,80),en:{country:o?.[1],region:R?asc(R.en[0]):asc(region),farm:asc(farm)},proc,procDetail:pv,variety:F['품종']||'',alt:am?Math.round((lo+hi)/20)*10:null,altText:F['해발']||'',moist:F['수분']?.match(/[\d.]+/)?.[0],dens:F['밀도']?.match(/\d{3}/)?.[0],screen:F['스크린']?.match(/\d{2}/)?.[0],notes:nt,
+  summary:`${c.shop||'판매처'} 상품 정보입니다${day?` (${F['입고']?'입고':'등록'} ${day})`:''}.${am?'':' 이 상품에는 고도가 적혀 있지 않습니다.'} 수확 연도와 로트가 내 생두와 같은지 확인하세요.`,sources:[{url:GB+'/'+c.id,title:`${c.shop?c.shop+', ':''}greenbean.space`}]}}
+async function pick(g,c,sig){const d=detailOf(await readPage(GB+'/'+c.id,sig),c);if(!d)throw{code:'net'};
+ const i=Math.min(g.i,S.beans.length-1),old=S.beans[i],h=take(d,old.inp);h.pct=old.pct;S.beans[i]=h;S.i=S.kind==='blend'?i:0;g.on=c.id;Object.assign(S,{ex:false,ai:[],rat:[],cur:null,defs:[],score:'',memo:''});fill();up();return d}
+function candView(){$('cand').innerHTML=CAND.filter(g=>g.L.length).map((g,gi)=>`<p>${CAND.length>1?esc(g.q)+': ':''}내 생두와 같은 상품을 고르세요.</p>`+g.L.map(c=>`<button type="button" data-g1="${CAND.indexOf(g)}" data-c1="${c.id}" aria-pressed="${g.on===c.id}">${esc(c.name)}<small>${esc([c.shop,c.line.split(/\s\d[\d,]*원/)[0]].filter(Boolean).join(' · ').slice(0,70))}</small></button>`).join('')).join('')}
+$('new').addEventListener('click',()=>{CAND=[];candView();$('fst').textContent=''});
+let picking=false;
+$('cand').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||picking||ready)return;picking=true;const g=CAND[b.dataset.g1],c=g.L.find(x=>x.id===b.dataset.c1);$('fst').textContent=`"${c.name}" 정보를 불러오는 중입니다.`;
+ try{await pick(g,c);$('fst').textContent=`${c.shop} "${c.name}" 정보로 채웠습니다.`}catch(x){$('fst').textContent=x?.code==='busy'?'요청이 많습니다. 1분 뒤 다시 누르세요.':'상품 정보를 불러오지 못했습니다. 다시 누르세요.'}picking=false;candView()});
+const links=q=>{const k=encodeURIComponent(q.slice(0,150)+' 생두 재배고도 농장 가공');return` <a target="_blank" rel="noopener" href="https://www.google.com/search?q=${k}">구글에서 찾기</a>`};
+async function shop(q,had,D0,sig){const parts=(q.includes('+')?q.split('+'):D0.length>1?D0.map(d=>d.name):[q]).map(x=>x.trim()).filter(Boolean).slice(0,5);CAND=[];candView();let done=0,found=0,bad='';
+ for(let i=0;i<parts.length;i++){$('fst').textContent=`${parts.length>1?`${i+1}/${parts.length} `:''}판매처 상품을 찾는 중입니다. 20초쯤 걸릴 수 있습니다.`;
+  try{const{L,exact}=await search(parts[i],sig),g={i,q:parts[i],L,on:''};CAND.push(g);found+=L.length;
+   const same=new Set(L.map(x=>flat(x.name.replace(/^\[[^\]]*\]\s*/,''))));if(exact&&L.length&&same.size===1){await pick(g,L[0],sig);done++}}
+  catch(x){if(x?.code==='cancelled'){$('fst').textContent='멈췄습니다.';candView();return}bad=x?.code||'net'}}
+ candView();
+ $('fst').innerHTML=(done===parts.length?'판매처 상품 정보로 채웠습니다.':found?'비슷한 판매 상품을 찾았습니다. 아래에서 고르면 고도와 농장 정보가 채워집니다.':bad==='busy'?'요청이 많습니다. 1분 뒤 다시 누르세요.':bad?'판매처 정보를 불러오지 못했습니다. 잠시 뒤 다시 누르세요.':'국내 판매처에서 같은 생두를 찾지 못했습니다. 농장이나 지역 이름만 적어 보거나 판매 설명을 붙여넣으세요.'+links(q))}
 let ready=null;$('fst').textContent='';
 $('find').addEventListener('submit',async e=>{e.preventDefault();if(ready){ready.abort();return}const q=$('q').value.trim();if(!q){$('fst').textContent='생두 이름이나 설명을 먼저 적어 주세요.';return}
- const ctl=ready=new AbortController();$('fgo').textContent='멈추기';const D0=q.includes('"beans"')?[]:dict(q),had=D0.length?put(D0):0;$('fst').textContent=(had?'기본 정보를 먼저 채웠습니다. ':'')+'웹에서 자세한 정보를 찾는 중입니다. 1~2분 걸릴 수 있습니다.';
+ const ctl=ready=new AbortController();$('fgo').textContent='멈추기';const D0=q.includes('"beans"')?[]:dict(q),had=D0.length?put(D0):0;$('fst').textContent=(had?'기본 정보를 먼저 채웠습니다. ':'')+'판매처 상품을 찾는 중입니다.';
  try{const ask={limits:async()=>({webSearch:true}),json:async()=>{let j=null;try{j=JSON.parse(q.slice(q.indexOf('{'),q.lastIndexOf('}')+1))}catch{}if(Array.isArray(j?.beans))return j;throw{code:'ask'}}};
  const web=!!(await ask.limits().catch(()=>null))?.webSearch;if(ctl.signal.aborted)throw{code:'cancelled'};
  const p=`너는 스페셜티 커피 생두 조사원이자 로스터다. 아래 입력에 적힌 생두를 ${web?'웹에서 검색해 생두 상사, 농장, 로스터 페이지를 근거로':'입력에 적힌 내용만으로'} 정리하라.
@@ -547,13 +583,13 @@ $('find').addEventListener('submit',async e=>{e.preventDefault();if(ready){ready
 - proc: washed, honey, natural, ferm(무산소·카보닉·장기발효·향미 가향 등), wet(웻헐), decaf 중 하나. 모르면 null.
 - acid, body: 이 생두에서 예상되는 상대 강도 1~5.
 - rec: 용도별 추천 로스팅 포인트 id와 이 생두의 특성에 근거한 이유 한 문장. id는 light(홀빈 Agtron 71+), lm(61-70), sca(58), med(51-56), md(미디엄다크 41-50), dark(35-40).
+- 국내 판매 상품을 먼저 찾는다: greenbean.space(국내 생두 통합), 커피리브레, 엠아이커피, 지에스씨, 알마씨엘로 등의 상품 페이지에서 고도·농장·품종·가공을 읽는다.
 - sources에는 실제로 검색에서 확인한 페이지만. 주소를 지어내지 않는다.
 - 설명은 맞춤법에 맞는 쉬운 한국어로. 고유명사는 en에 영문도 쓴다.
 JSON 객체만 출력: {"beans":[{"name":"","country":"한국어 국가명","region":"","farm":"농장·스테이션·생산자","en":{"country":"","region":"","farm":""},"proc":"","procDetail":"가공 설명","variety":"","alt":평균 숫자,"altText":"1,800~2,000m","moist":null,"dens":null,"screen":null,"notes":"컵노트","acid":3,"body":3,"pct":null,"summary":"두세 문장","rec":{"filter":{"id":"","why":""},"espresso":{"id":"","why":""},"milk":{"id":"","why":""}},"sources":[{"url":"","title":""}]}]}`;
  const res=await ask.json(p,{signal:ctl.signal,...(web?{webSearch:true}:{})}),L=(res?.beans||[]).filter(x=>x&&(x.name||x.country)).slice(0,5);if(!L.length){$('fst').textContent=(had?'기본 정보만 채웠습니다. ':'')+'웹에서 일치하는 생두를 찾지 못했습니다. 농장이나 로트명을 더 적거나 판매 페이지의 설명을 붙여넣어 주세요.';return}
  const N=put(L);$('fst').textContent=(web?'':'웹 검색을 쓸 수 없어 적어 주신 내용만 정리했습니다. ')+(N>1?`생두 ${N}종을 블렌드로 채웠습니다.`:'찾은 정보로 아래를 채웠습니다.')+''
- }catch(x){if(x?.code==='ask'){const k=encodeURIComponent(q.slice(0,200)+' 생두 농장 가공 고도 컵노트'),p=encodeURIComponent('Search the web for this green coffee: "'+q.slice(0,300)+'". Use only verified facts, null if unknown. Write text in Korean. Reply with only JSON: {"beans":[{"name":"","country":"","region":"","farm":"","en":{"country":"","region":"","farm":""},"proc":"washed|honey|natural|ferm|wet|decaf","procDetail":"","variety":"","alt":0,"altText":"","moist":null,"dens":null,"notes":"","acid":3,"body":3,"pct":null,"summary":"","sources":[{"url":"","title":""}]}]}');
- $('fst').innerHTML=(had?(had>1?`생두 ${had}종을 블렌드로 채웠습니다.`:'생두 정보를 채웠습니다.'):'이름에서 산지나 가공법을 알아내지 못했습니다. 국가나 지역을 함께 적어 보세요.')+` 로트 상세: <a style="color:#fff" target="_blank" rel="noopener" href="https://www.google.com/search?q=${k}">구글 검색</a> · <a style="color:#fff" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${p}">ChatGPT로 조사</a> (받은 답을 위 칸에 붙여넣고 다시 누르세요)`}else $('fst').textContent=err(x)}finally{ready=null;$('fgo').textContent='정보 찾기'}});
+ }catch(x){if(x?.code==='ask')await shop(q,had,D0,ctl.signal);else $('fst').textContent=err(x)}finally{ready=null;$('fgo').textContent='정보 찾기'}});
 use_('sample').then(ask=>{if(!ask)return;$('ask').hidden=false;$('bask').hidden=false;
  $('bask').addEventListener('submit',async e=>{e.preventDefault();const b=$('bai');b.disabled=true;$('bst').textContent='블렌드를 구상하는 중입니다.';const n=S.beans.length,key=S.beans.map(x=>x.inp.name).join('|');
  const q=`너는 블렌딩을 설계하는 로스터다. 아래 생두로 원하는 맛에 맞는 블렌드 3개를 제안하라. 생두를 새로 지어내지 마라.
