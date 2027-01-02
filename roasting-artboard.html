@@ -99,7 +99,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{f
 </div></div><div class="in"><details style="margin-bottom:32px"><summary>근거와 출처</summary><ul id="src" style="padding-left:20px;margin:0">
 <li><b>책</b>: 스콧 라오 『커피 로스팅』. 상업용 드럼 로스터 기준입니다.</li>
 <li><b>참고 기록</b>: <a href="https://firescope.cropster.com/review">Firescope 생두 리뷰</a>(태환 프로스터 1kg), <a href="https://bwissue.com/coffeestory/1242497">블랙워터이슈</a>, <a href="https://coffeexplorer.com/656">커피찾는남자</a>(스트롱홀드 S7). 기계와 수확 연도가 다르니 시작값으로만 쓰세요.</li>
-<li><b>ROEST</b>: <a href="https://www.sucafina.com/emea/news/this-is-how-we-roest">Sucafina</a>, <a href="https://www.roestcoffee.com/blog/tims-roesting-tips">Tim Wendelboe</a>. 배치 무게는 나와 있지 않습니다.</li>
+<li><b>ROEST</b>: <a href="https://www.sucafina.com/emea/news/this-is-how-we-roest">Sucafina</a>, <a href="https://www.roestcoffee.com/blog/tims-roesting-tips">Tim Wendelboe</a>. 투입 온도는 <a href="https://www.roestcoffee.com/blog/developing-roast-profile-with-matt-winton">Matt Winton</a>(100g 210°C, 50g 190°C)과 <a href="https://connect.roestcoffee.com/profilelibrary?machineTypes=2">L200 공개 프로파일</a>을 참고했습니다.</li>
 <li><b>SCA</b>: <a href="https://sca.coffee/research/protocols-best-practices">커핑 프로토콜</a>. 홀빈 58은 구판(SCAA) 기준입니다.</li>
 <li><b>색도</b>: <a href="https://www.coffeereview.com/darker-roasted-coffees-not-just-old-school-anymore/">Coffee Review</a>. SCA 공식 구분은 아닙니다.</li>
 <li><b>2차 크랙</b>: <a href="https://coffeeresearch.org/coffee/roasting.htm">Coffee Research Institute</a>는 1차 205°C, 2차 225~230°C로 적습니다. 온도계마다 다릅니다.</li>
@@ -155,14 +155,14 @@ function calc(pid,tw=S.tw,I=S.inp){
  const alt=num(I.alt,0),den=num(I.dens,0),mo=num(I.moist,0),b=clamp(num(I.batch,100),50,200),sc=num(I.screen,0),FC=clamp(num(I.fcbt,196),180,215),SC=Math.max(num(I.scbt,0)||FC+28,FC+15);
  const dc=den?(den>=700?2:den>=660?1:0):alt?(alt>=1800?2:alt>=1300?1:0):1,dn=['낮음','중간','높음'][dc],gentle=pr==='ferm',fruit=pr==='natural'||pr==='honey'||gentle;
  // 투입 온도
- let ch=gentle?185:200;const cw=[gentle?'장기발효 생두는 겉이 먼저 타기 쉬워 185°C에서 시작':'ROEST 사례 대부분이 200°C에서 시작'];
+ let ch=gentle?195:210;const cw=['ROEST 블로그의 100g 기준 210°C에서 시작(L200 공개 프로파일 100g은 콩 온도 방식 약 205°C, 공기 온도 방식 약 220°C)'];if(gentle)cw.push('장기발효는 겉이 먼저 타기 쉬워 −15(Sucafina가 일반 생두보다 낮춘 폭)');
  const A=(d,t)=>{if(d){ch+=d;cw.push(t+' '+sg(d))}};
  A(pr==='decaf'?-8:pr==='natural'?-2:pr==='honey'?-1:0,pr==='decaf'?'디카페인은 열에 약함':'과육 당이 남아 쉽게 탐');
- A([-4,0,3][dc],'밀도 '+dn);A(mo>12?2:mo&&mo<10?-2:0,mo>12?'수분이 많아 에너지 보강':'수분이 적어 빨리 달아오름');A(sc>=18?1:0,'큰 콩');A(Math.round((b-100)/25),'배치 '+b+'g');
+ A([-4,0,3][dc],'밀도 '+dn);A(mo>12?2:mo&&mo<10?-2:0,mo>12?'수분이 많아 에너지 보강':'수분이 적어 빨리 달아오름');A(sc>=18?1:0,'큰 콩');A(b<100?Math.round((b-100)*.4):Math.round((b-100)/25),'배치 '+b+'g'+(b<100?'(50g은 190°C 사례)':''));
  ch+=tw.charge;if(tw.charge)cw.push('직접 조정 '+sg(tw.charge));
  add('투입 온도',ch+'°C',cw.join(', ')+'. 가감 폭은 추정입니다.','ROEST','책','추정');
  // 시간
- const tpT=rao||ref?1.25:1,tpB=Math.round(100+(ch-200)*.3);let fc,dev,end,total;
+ const tpT=rao||ref?1.25:1,tpB=Math.round(105+(ch-205)*.3);let fc,dev,end,total;
  if(ref){
   const R=ptRef(ref),rise=ref.dT-ref.fT,dv=ref.d-ref.f,up=p.dk?0:p===R?rise:Math.max(2,R.dk?p.up:rise+p.up-R.up);
   fc=clamp(ref.f+(b-100)/300,5,p.dk?11.5*(1-p.dtr):10);end=p.dk?SC+p.sc:FC+up;dev=p.dk?fc/(1-p.dtr)-fc:dv*up/rise;
