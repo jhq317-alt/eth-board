@@ -30,7 +30,7 @@ h1{font-size:clamp(24px,3.2vw,34px);line-height:1.1}header button{background:tra
 #work{padding:12px 0 24px}.work{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px}
 #form{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start;margin-top:12px}#form details{grid-column:1/-1}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--leafink);font-weight:500}
-.more{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{padding-bottom:28px}.step h2{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:24px}.step h2 i{font-style:normal;font-size:16px;width:30px;height:30px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;flex:none}#pcts .pr{display:grid;grid-template-columns:minmax(0,1fr) 84px 20px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#pcts input{text-align:end}#pcts small{display:block;color:var(--mute);font-size:14px}#gate{padding:0 0 28px;color:var(--hot)}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{padding-bottom:28px}.step h2{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:24px}.step h2 i{font-style:normal;font-size:16px;width:30px;height:30px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;flex:none}#pcts{max-width:760px}#pcts input{text-align:end;min-width:64px;max-width:120px;padding-inline:6px}#pcts small{display:block;color:var(--mute);font-size:14px}#pcts tfoot td{border:0}@media(max-width:560px){#pcts input{min-width:0;width:70px}#pcts td:first-child{width:36%}}#bnow{margin-top:24px}#rsum{font-size:20px;font-weight:600;margin-top:10px}#gate{padding:0 0 28px;color:var(--hot)}
 #pts button{flex:1 1 110px}#chart{display:block;width:100%;height:430px;touch-action:pan-y}
 #read{min-height:24px;font-size:14px;color:var(--mute)}
 .key{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink);margin-top:10px}.key div{padding:10px 8px 0 0}.key b{display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.15;font-variant-numeric:tabular-nums}.key span{font-size:14px;color:var(--mute)}
@@ -55,7 +55,7 @@ header .in{display:block}.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-it
 <label>산지<input id="country" list="clist"></label><datalist id="clist"></datalist>
 <label>가공법<select id="proc"><option value="washed">워시드</option><option value="honey">허니</option><option value="natural">내추럴</option><option value="ferm">무산소·장기발효</option><option value="wet">웻헐</option><option value="decaf">디카페인</option></select></label>
 <label>고도 (m)<input id="alt" type="number" inputmode="numeric" min="0" max="3000" step="any"></label>
-<label>배치 (g)<input id="batch" type="number" inputmode="numeric" min="50" max="200" step="any"></label>
+<label id="bl">배치 (g)<input id="batch" type="number" inputmode="numeric" min="50" max="200" step="any"></label>
 <label class="w">용도<select id="use"><option value="filter">필터·커핑</option><option value="espresso">에스프레소</option><option value="milk">우유 음료</option></select></label>
 <details id="det"><summary>더 입력하기 (밀도·수분·크랙 온도)</summary><div class="more"><label style="grid-column:1/-1">생두 이름<input id="name"></label><label>밀도 (g/L)<input id="dens" type="number" inputmode="numeric" min="500" max="900" step="any" placeholder="모르면 비움"></label><label>수분 (%)<input id="moist" type="number" inputmode="decimal" min="6" max="16" step="any" placeholder="모르면 비움"></label><label>지역<input id="region"></label><label>농장·생산자<input id="farm"></label><label>품종<input id="variety"></label>
 <label>1차 크랙 BT (°C)<input id="fcbt" type="number" inputmode="decimal" min="180" max="215" step="any"></label>
@@ -65,9 +65,9 @@ header .in{display:block}.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-it
 <p id="sample" style="grid-column:1/-1;font-size:14px;color:var(--mute)"></p>
 </form></div>
 <p id="gate" class="sub" hidden></p>
-<div class="step" id="s2" hidden><h2><i>2</i>블렌딩 비율</h2><div id="pcts"></div><div class="row" style="margin-top:12px;align-items:end"><button type="button" id="norm">합을 100%로</button><label style="width:150px">완성할 원두 (g)<input id="out" type="number" inputmode="numeric" min="10" step="any"></label></div><div id="bwarn"></div>
+<div class="step" id="s2" hidden><h2><i>2</i>블렌딩 비율</h2><table id="pcts"><thead><tr><th>생두<th>생두 g<th>볶은 뒤 g<th>비율 %</tr></thead><tbody></tbody><tfoot><tr><td><b>합계</b><td><b id="gsum"></b><td><input id="out" type="number" inputmode="decimal" min="1" step="any" aria-label="볶은 뒤 합계 g"><td><b>100%</b></tr></tfoot></table><p id="rsum" role="status"></p><p class="sub">어느 칸이든 바꾸면 나머지가 맞춰집니다. 볶은 뒤 무게는 손실률 추정값으로 계산합니다.</p><div id="bwarn"></div>
 <table id="btaste" style="margin-top:12px"><thead></thead><tbody></tbody></table><p class="sub">예상 맛은 5점 만점 추정값입니다.</p><details><summary>다른 비율 실험</summary><form id="bask" class="ask" hidden><input id="bwish" aria-label="원하는 블렌드 맛" placeholder="예: 우유에 어울리는 초콜릿 맛"><button class="go" id="bai">Claude로 만들기</button></form><p class="sub" id="bst" role="status"></p><div id="ratios" class="cards"></div></details></div>
-<div class="step" id="s3"><h2><i id="n3">2</i>로스팅</h2><div id="brow"><div class="row" id="bms" role="group" aria-label="섞는 시점"></div><div id="bcmp"></div><div id="bcards" class="cards"></div><p class="sub" id="bplan"></p><button type="button" id="fit" style="margin:8px 0 20px">배치 무게 맞추기</button><h3 id="bnow" style="margin-bottom:10px"></h3></div>
+<div class="step" id="s3"><h2><i id="n3">2</i>로스팅</h2><div id="brow"><div class="row" id="bms" role="group" aria-label="섞는 시점"></div><div id="bcmp"></div><div id="bcards" class="cards"></div><p class="sub" id="bplan"></p><h3 id="bnow" style="margin-bottom:10px"></h3></div>
 <div class="row seg" id="modes" role="group" aria-label="설계 방식"></div>
 <div class="row" id="pts" role="group" aria-label="로스팅 포인트"></div><p id="rec"></p><div id="refbox"><p id="ref"></p><details><summary>다른 기록 고르기·직접 넣기</summary><div id="refs"></div><div class="ask"><input id="refin" aria-label="참고할 기록" placeholder="예: 1차 171.5 8:07 배출 176.5 9:41"><button type="button" id="refgo">적용</button></div><p class="sub" id="refst" role="status"></p><p class="sub">온도계가 서로 달라 시간과 크랙 뒤 상승 폭만 가져옵니다.</p></details></div>
 <svg id="chart" role="img" aria-label="빈 온도와 상승률 곡선"></svg>
@@ -254,6 +254,7 @@ const DF={salt:['짭짤함(국물 맛)','크게 덜 익음','charge',5],grass:['
 const chg=e=>V[e.v][0]+' '+sg(e.a)+V[e.v][1];
 
 function render(){
+ fitBatch();
  const I=S.inp,c=calc(S.pt),o=origin(),pr=pre()?'블렌드':P[I.proc][0],bl=S.kind==='blend',rc=rec(I),pn=id=>PT.find(p=>p.id===id);
  $('sample').textContent=S.ex?'예시 생두입니다.':pre()?'섞은 생두의 평균값으로 계산합니다.':'';
  const TB=[['pts','포인트'],['sheet','조정'],['cup','커핑'],['exp','실험'],['lib','저장']];if(!TB.some(t=>t[0]===S.tab))S.tab='pts';
@@ -262,11 +263,12 @@ function render(){
  const go=ready2(),nmb=(b,i)=>b.inp.name||(b.inp.country?b.inp.country+' 생두':(i+1)+'번 생두');
  $('comps').innerHTML=bl?S.beans.map((b,i)=>`<div class="${i===S.i?'on':''}"><button type="button" data-c="${i}" aria-pressed="${i===S.i}" style="background:none;color:inherit">${i+1}. ${esc(filled(b)?nmb(b,i):'비어 있음')}<small>${filled(b)?esc([b.inp.country,b.info?.noProc?'가공 확인 필요':P[b.inp.proc][0],b.inp.alt&&b.inp.alt+'m'].filter(Boolean).join(' · ')):i===S.i?'위에서 이름으로 찾거나 아래에 입력하세요':'눌러서 입력하세요'}</small></button>${S.beans.length>2?`<button type="button" data-rm="${i}" aria-label="${esc(nmb(b,i))} 빼기">×</button>`:''}</div>`).join('')+(S.beans.length<5?'<button type="button" id="addb">+ 생두 추가</button>':''):'';
  $('qlab').textContent=bl?`${S.i+1}번 생두 이름·농장·판매 설명`:'생두 이름·농장·판매 설명 (블렌드는 비율까지)';
- $('s2').hidden=!bl||!go;$('s3').hidden=!go;$('det2').hidden=!go;$('n3').textContent=bl?3:2;$('brow').hidden=$('btw').hidden=!bl;
+ $('s2').hidden=!bl||!go;$('s3').hidden=!go;$('det2').hidden=!go;$('n3').textContent=bl?3:2;$('brow').hidden=$('btw').hidden=!bl;$('bl').hidden=bl;
  $('gate').hidden=go;$('gate').textContent=go?'':`${S.beans.map((b,i)=>filled(b)?0:i+1).filter(Boolean).join(', ')}번 생두를 입력하면 비율과 로스팅이 열립니다.${S.beans.length>2?' 쓰지 않는 칸은 ×로 빼세요.':''}`;
- const sum=S.beans.reduce((a,b)=>a+num(b.pct,0),0),pf=document.activeElement?.id||'';
- if(bl&&go&&!/^pct\d/.test(pf)){const ro=roles();$('pcts').innerHTML=S.beans.map((b,i)=>`<div class="pr"><label for="pct${i}" style="color:inherit;font-size:16px">${esc(nmb(b,i))}<small>${ro[i]} (추정)</small></label><input id="pct${i}" data-pct="${i}" type="number" inputmode="decimal" min="0" max="100" value="${esc(b.pct)}" aria-label="${esc(nmb(b,i))} 비율 %"><span>%</span></div>`).join('')+'<p class="sub" id="psum"></p>'}
- if($('psum'))$('psum').textContent=Math.abs(sum-100)>.05?`합 ${+sum.toFixed(1)}%. 계산은 100%로 환산합니다.`:'합 100%';
+ if(bl&&go){const ro=roles(),R=plan(),w=wts(),T=$('pcts').tBodies[0],key=S.beans.map(nmb).join('|')+S.beans.length,put1=(id,v)=>{const e=$(id);if(e&&document.activeElement!==e)e.value=v};
+  if(T.dataset.k!==key){T.dataset.k=key;T.innerHTML=S.beans.map((b,i)=>`<tr><td>${esc(nmb(b,i))}<small id="ro${i}"></small><td><input id="gr${i}" data-gr="${i}" type="number" inputmode="decimal" min="0" step="any" aria-label="${esc(nmb(b,i))} 생두 g"><td id="rs${i}"><td><input id="pct${i}" data-pct="${i}" type="number" inputmode="decimal" min="0" max="100" step="any" aria-label="${esc(nmb(b,i))} 비율 %"></tr>`).join('')}
+  S.beans.forEach((b,i)=>{put1('gr'+i,r1(R[i].g));put1('pct'+i,r1(w[i]*100));$('rs'+i).textContent=r1(R[i].roasted)+'g';$('ro'+i).textContent=ro[i]+' (추정)'});put1('out',r1(num(S.out,0)));$('gsum').textContent=r1(R.reduce((a,r)=>a+r.g,0))+'g';
+  const sm=simple(w);$('rsum').textContent='비율 '+w.map(x=>r1(x*100)).join(' : ')+(sm?` (약 ${sm.join(' : ')})`:'')}
  const nf=bean().info,F=$('info');F.hidden=!nf;if(nf){const q=bean().inp,f=[['산지',[q.country,q.region].filter(Boolean).join(' ')],['농장·생산자',q.farm],['가공',nf.noProc?'':nf.proc||P[q.proc][0]],['품종',q.variety],['고도',nf.alt||(q.alt&&q.alt+'m')],q.notes?['컵노트',q.notes]:['산지 향미 경향',org(q)[4]],['수분',q.moist&&q.moist+'%'],['밀도',q.dens&&q.dens+'g/L'],...(nf.more||[])];
   const op=F.querySelector('details')?.open!==false;F.innerHTML=`<details${op?' open':''}><summary>${esc(q.name||'찾은 생두')}: 추천 ${pn(rec(q).id).n}</summary><p class="sub">${esc(nf.sum)}</p><div class="facts">${f.filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>${f.some(x=>!x[1])?`<p class="sub">확인 필요: ${f.filter(x=>!x[1]).map(x=>x[0]).join(', ')}</p>`:''}<p class="sub">${nf.src.length?nf.src.map(u=>`<a href="${esc(u.url)}">${esc(u.title||u.url)}</a>`).join(', '):'웹 출처가 없으니 판매처 정보와 비교해 주세요.'}</p></details>`}
  refView();$('modes').innerHTML=Object.entries(MODE).filter(([k])=>k!=='ref'||S.mode==='ref'||live().some(b=>refOf(b.inp))).map(([k,n])=>`<button type="button" data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('');
@@ -333,14 +335,19 @@ function ratios(){const L=S.beans,n=L.length,w=wts().map(x=>Math.round(x*100)),n
 function roles(){const w=wts(),m=mixBars(),top=w.indexOf(Math.max(...w));return S.beans.map((b,i)=>{const t=barsOf(b.inp,PT.findIndex(p=>p.id===ptOf(b,b.inp))),d=t.map(([k,v],j)=>[k,v-m[j][1]]).filter(x=>x[0]!=='쓴맛').sort((x,y)=>y[1]-x[1])[0];return(i===top?'바탕':'')+(d[1]>.15?(i===top?' · ':'')+d[0]+' 담당':i===top?'':'균형 담당')})}
 const batches=(g,B)=>Math.max(1,Math.min(Math.ceil(g/B-1e-9),Math.max(Math.floor(g/50),Math.ceil(g/200))));
 const asBean=(i,f)=>{const o=S.i;S.i=i;try{return f()}finally{S.i=o}};
-function plan(){const w=wts(),out=Math.max(0,num(S.out,0)),M=pre()?calc(S.pt):null;return S.beans.map((b,i)=>{const c=M||calc(ptOf(b,b.inp),b.tw,b.inp),g=out*w[i]/(1-LOSS[c.p.id]/100),n=batches(g,clamp(num(b.inp.batch,100),50,200));return{c,g,n,per:g/n,roasted:out*w[i]}})}
+const r1=x=>+x.toFixed(1),loss=b=>1-LOSS[pre()?S.pt:ptOf(b,b.inp)]/100;
+// 작은 정수비로 나타낼 수 있으면 함께 보여 준다
+function simple(w){for(let n=w.length;n<=10;n++){const q=w.map(x=>Math.round(x*n));if(q.every(x=>x>0)&&q.reduce((a,b)=>a+b,0)===n&&q.every((x,i)=>Math.abs(x/n-w[i])<.015))return q}return null}
+// 생두 양을 기계 한도(200g) 안에서 나누고 배치 무게를 그 값으로 맞춘다
+function fitBatch(){if(S.kind!=='blend'||!ready2())return;const w=wts(),out=Math.max(0,num(S.out,0)),G=S.beans.map((b,i)=>out*w[i]/loss(b)),tot=G.reduce((a,b)=>a+b,0);S.beans.forEach((b,i)=>{const g=pre()?tot:G[i];if(g>0)b.inp.batch=String(clamp(Math.round(g/batches(g,200)),50,200))})}
+function plan(){const w=wts(),out=Math.max(0,num(S.out,0)),M=pre()?calc(S.pt):null;return S.beans.map((b,i)=>{const c=M||calc(ptOf(b,b.inp),b.tw,b.inp),g=out*w[i]/loss(b),n=batches(g,200);return{c,g,n,per:g/n,roasted:out*w[i]}})}
 function blendView(){if(S.kind!=='blend'||!ready2())return;const w=wts(),L=S.beans,nm=(b,i)=>b.inp.name||(b.inp.country?b.inp.country+' 생두':(i+1)+'번 생두'),R=plan(),ro=roles(),pr=pre(),sum=R.reduce((a,r)=>a+r.g,0);
- $('bms').innerHTML=[['post','따로 볶아 섞기'],['pre','생두를 섞어 볶기']].map(([k,n])=>`<button type="button" data-b="${k}" aria-pressed="${S.bm===k}">${n}</button>`).join('');$('fit').hidden=pr||!R.some((x,i)=>x.g>=50&&Math.abs(x.per-num(L[i].inp.batch,100))>10);
+ $('bms').innerHTML=[['post','따로 볶아 섞기'],['pre','생두를 섞어 볶기']].map(([k,n])=>`<button type="button" data-b="${k}" aria-pressed="${S.bm===k}">${n}</button>`).join('');
  $('bcards').hidden=pr;$('bnow').textContent=pr?'섞은 생두 프로파일':`${nm(L[S.i],S.i)} 프로파일`;
  $('bcards').innerHTML=pr?'':L.map((b,i)=>{const I=b.inp,r=R[i],c=r.c;return`<article class="${i===S.i?'on':''}"><b class="big">${esc(nm(b,i))} ${Math.round(w[i]*100)}%</b><span><b>${c.p.n}</b> (홀빈 Agtron ${c.p.ag})</span><span>투입 ${c.ch}°C · 1차 크랙 ${mmss(c.fc)} · 배출 ${c.end}°C<br>총 ${mmss(c.total)} · 발달 ${c.dt.toFixed(1)}%</span>${S.mode==='ref'?`<span class="sub" style="margin:0">참고: ${refOf(I)?esc(refOf(I).n):'맞는 기록 없음, 라오 기준'}</span>`:''}<span>생두 <b>${Math.round(r.g)}g</b>${r.n>1?` (약 ${Math.round(r.per)}g씩 ${r.n}회)`:''} → 원두 약 ${Math.round(r.roasted)}g</span><span class="row" style="margin-top:auto"><button type="button" data-c="${i}" aria-pressed="${i===S.i}">곡선·포인트</button><button type="button" data-cp="${i}">프로파일 복사</button></span></article>`}).join('');
- $('bplan').textContent=pr?`섞은 생두 ${Math.round(sum)}g을 ${batches(sum,R[0].c.b)}회로 볶습니다. `:`볶은 뒤 ${L.map((b,i)=>`${nm(b,i)} ${Math.round(R[i].roasted)}g`).join(' + ')}을 섞습니다. 생두 양은 손실률 추정값으로 계산했습니다.${R.some((x,i)=>x.g>=50&&Math.abs(x.per-num(L[i].inp.batch,100))>10)?' 프로파일의 배치 무게가 실제 볶을 양과 다르니 아래 버튼을 누르세요.':''}`;
+ $('bplan').textContent=pr?`섞은 생두 ${Math.round(sum)}g을 ${batches(sum,200)}회로 볶습니다. `:`볶은 뒤 ${L.map((b,i)=>`${nm(b,i)} ${Math.round(R[i].roasted)}g`).join(' + ')}을 섞습니다. 생두 양은 손실률 추정값으로 계산했습니다.`;
  const rg=k=>{const v=L.map(b=>num(b.inp[k],0)).filter(Boolean);return v.length===L.length?Math.max(...v)-Math.min(...v):null},W=[];
- L.forEach((b,i)=>{if(w[i]<.15)W.push(`${nm(b,i)} ${Math.round(w[i]*100)}%: 15%보다 적으면 잔마다 들어가는 양이 들쭉날쭉합니다.`);else if(w[i]<.25&&b.inp.use!=='filter')W.push(`${nm(b,i)} ${Math.round(w[i]*100)}%: 25%보다 적으면 에스프레소에서 맛이 약하게 드러납니다.`);if(!pr&&R[i].g&&R[i].g<50)W.push(`${nm(b,i)} 생두 ${Math.round(R[i].g)}g: 최소 배치 50g보다 적습니다. 완성할 원두 양을 늘리세요.`);});
+ L.forEach((b,i)=>{if(w[i]<.15)W.push(`${nm(b,i)} ${Math.round(w[i]*100)}%: 15%보다 적으면 잔마다 들어가는 양이 들쭉날쭉합니다.`);else if(w[i]<.25&&b.inp.use!=='filter')W.push(`${nm(b,i)} ${Math.round(w[i]*100)}%: 25%보다 적으면 에스프레소에서 맛이 약하게 드러납니다.`);if(!pr&&R[i].g&&R[i].g<50)W.push(`${nm(b,i)} 생두 ${Math.round(R[i].g)}g: 최소 배치 50g보다 적습니다. 생두 g을 늘리세요.`);});
  if(L.length>4)W.push('생두가 5개입니다. 2~3개, 많아도 4개까지가 다루기 쉽습니다.');
  $('bwarn').innerHTML=W.map(x=>`<p>${esc(x)}</p>`).join('');
  const T=L.map((b,i)=>barsOf(b.inp,PT.findIndex(p=>p.id===(pr?S.pt:ptOf(b,b.inp))))),mx=T[0].map((x,k)=>T.reduce((a,t,i)=>a+t[k][1]*w[i],0));
@@ -356,11 +363,11 @@ const fanOf=c=>S.mode!=='roest'?`팬 70% → 75%(${mmss(c.fanT)}) → 80%(${mmss
 function rowsOf(c){const m=[[0,'투입'],[c.tpT,'터닝포인트'],[c.ye,'황변'],[c.fc,'1차 크랙'],[c.total,'배출']];for(let t=2;t<c.total;t++)if(!m.some(a=>Math.abs(a[0]-t)<.3))m.push([t,'']);return m.sort((a,b)=>a[0]-b[0]).map(([t,n])=>[t,(t===0?c.ch:c.bt(t)).toFixed(1),t<=c.tpT?'-':c.ror(t).toFixed(1),n])}
 
 const IDS=Object.keys(EMPTY);
-function fill(){const I=bean().inp;for(const k of IDS)$(k).value=I[k]??'';for(const k of['score','memo','q','out'])$(k).value=S[k]}
+function fill(){const I=bean().inp;for(const k of IDS)$(k).value=I[k]??'';for(const k of['score','memo','q'])$(k).value=S[k]}
 const keep=()=>{try{localStorage.setItem('roastboard2',JSON.stringify(S))}catch{}};
 const up=()=>{render();keep()};
 const blank=(o,pct)=>hold({...EMPTY,fcbt:o.fcbt,scbt:o.scbt,use:o.use,batch:o.batch},pct);
-const to100=()=>{const w=wts().map(x=>Math.round(x*100));w[w.indexOf(Math.max(...w))]+=100-w.reduce((a,c)=>a+c,0);S.beans.forEach((x,i)=>x.pct=w[i])};
+const to100=()=>{const w=wts().map(x=>Math.round(x*1000)/10);w[w.indexOf(Math.max(...w))]+=100-w.reduce((a,c)=>a+c,0);S.beans.forEach((x,i)=>x.pct=w[i])};
 // 비어 있는 다음 생두 칸으로 옮긴다
 const next=()=>{const k=S.beans.findIndex(b=>!filled(b));if(k>=0){S.i=k;S.q='';return k+1}return 0};
 // 생두 칸이 바뀌면 진행 중인 조회를 멈춰 엉뚱한 칸을 덮지 않게 한다
@@ -376,16 +383,20 @@ $('form').addEventListener('input',e=>{const k=e.target.id,I=bean().inp;if(!(k i
  else if(k==='use'){for(const b of S.beans){b.inp.use=e.target.value;b.pt=''}S.mix.pt=''}
  else if(k!=='batch'){S.ex=false;S.ai=[];S.cur=null;if(['country','region','farm'].includes(k)&&I.en)I.en[k]='';if(k==='country'){I.acid=I.body=0;I.rec=null}if(['name','country','region','farm','proc','variety'].includes(k)){setRef(bean());autoMode()}}up()});
 for(const k of['score','memo','q'])$(k).addEventListener('input',e=>{S[k]=e.target.value;keep()});
-$('out').addEventListener('input',e=>{S.out=e.target.value;up()});
-$('pcts').addEventListener('input',e=>{const i=e.target.dataset.pct;if(i!=null){S.beans[i].pct=e.target.value;S.cur=null;S.rat=[];up()}});
+$('pcts').addEventListener('input',e=>{const d=e.target.dataset,v=parseFloat(e.target.value),L=S.beans;if(!(v>=0))return;
+ if(d.gr!=null){const w=wts(),o=Math.max(0,num(S.out,0)),R=L.map((b,i)=>i===+d.gr?v*loss(b):o*w[i]),t=R.reduce((a,b)=>a+b,0);if(!(t>0))return;L.forEach((b,i)=>b.pct=R[i]/t*100);S.out=String(t)}
+ else if(d.pct!=null){const i=+d.pct,x=Math.min(100,v),w=wts().map(q=>q*100);
+  // 남는 비율은 뒤쪽 생두에 나누고, 마지막 생두를 바꾸면 앞쪽에서 맞춘다
+  const before=w.slice(0,i).reduce((a,b)=>a+b,0),J=w.map((_,k)=>k).filter(k=>i<w.length-1&&before+x<=100?k>i:k!==i),fix=w.reduce((a,q,k)=>a+(k!==i&&!J.includes(k)?q:0),0),rest=100-x-fix,t=J.reduce((a,k)=>a+w[k],0);w[i]=x;J.forEach(k=>w[k]=t?w[k]/t*rest:rest/J.length);L.forEach((b,k)=>b.pct=w[k])}
+ else if(e.target.id==='out'){if(!(v>0))return;S.out=String(v)}
+ S.cur=null;S.rat=[];up()});
+$('pcts').addEventListener('focusout',()=>setTimeout(render,0));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=b.id;if(d.cp){clip(asBean(+d.cp,()=>ptext(roest(calc(S.pt))))).then(k=>{b.textContent=k?'복사됨':'복사 실패';setTimeout(()=>b.textContent='프로파일 복사',2000)});return}
- if(d.t)S.tab=d.t;else if(d.k){if(d.k===S.kind)return;halt();const o=S.beans[0].inp;S.kind=d.k;S.cur=null;S.ai=[];S.rat=[];if(d.k==='blend'&&S.ex){S.beans=[blank(o,60),blank(o,40)];S.ex=false;S.i=0;S.q=''}else if(d.k==='blend'){if(S.beans.length<2){S.beans[0].pct=60;S.beans.push(blank(o,40))}next()}else S.i=0;fill()}
+ if(d.t)S.tab=d.t;else if(d.k){if(d.k===S.kind)return;halt();const o=S.beans[0].inp;S.kind=d.k;S.cur=null;S.ai=[];S.rat=[];if(d.k==='blend'&&S.ex){S.beans=[blank(o,60),blank(o,40)];S.ex=false;S.i=0;S.q=''}else if(d.k==='blend'){if(S.beans.length<2){S.beans[0].pct=60;S.beans.push(blank(o,40))}next()}else{S.i=0;S.beans[0].inp.batch='120'}fill()}
  else if(d.c){const go=b.closest('#bcards');if(S.i!==+d.c){S.i=+d.c;S.ai=[];if(!go)S.q='';fill()}if(go)setTimeout(()=>$('bnow').scrollIntoView({block:'start'}),0)}
  else if(d.rm){halt();S.beans.splice(+d.rm,1);if(S.i>+d.rm||S.i>=S.beans.length)S.i--;to100();S.rat=[];S.ai=[];S.cur=null;S.q='';fill()}
  else if(id==='addb'){for(const x of S.beans)x.pct=num(x.pct,0)*.8;S.beans.push(blank(bean().inp,20));to100();S.i=S.beans.length-1;S.rat=[];S.ai=[];S.cur=null;S.q='';fill();up();$('q').focus();return}
- else if(id==='fit'){plan().forEach((r,i)=>{if(r.g)S.beans[i].inp.batch=String(clamp(Math.ceil(r.per),50,200))});S.cur=null;fill()}
- else if(id==='norm')to100()
- else if(d.b){S.bm=d.b;S.ai=[]}
+  else if(d.b){S.bm=d.b;S.ai=[]}
  else if(d.r){const x=ratios()[d.r];S.beans.forEach((q,i)=>{q.pct=x.p[i];if(x.pts&&S.bm==='post'){q.pt=x.pts[i];q.tw=T0();q.exp=null}});S.cur=null}
  else if(d.ref){S.inp.ref.on=+d.ref;S.mode='ref';clr();S.cur=null}
  else if(id==='refgo'){const t=typed($('refin').value);$('refst').textContent=t?'직접 넣은 기록으로 맞췄습니다.':'온도 2개와 시간 2개를 확인하세요. 예: 1차 171.5 8:07 배출 176.5 9:41';if(!t)return;setRef(bean(),[{...t,mine:1,n:'직접 넣은 기록',c:'',p:null,u:'',m:'',ag:0}]);S.mode='ref';clr();S.cur=null}
@@ -395,7 +406,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(id==='reset')clr();else if(d.e){use(EXP()[d.e]);return}
  else if(d.f){S.defs=S.defs.includes(d.f)?S.defs.filter(x=>x!==d.f):[...S.defs,d.f]}
  else if(d.x){const f=DF[d.x];use({name:f[0]+' 수정',v:f[2],a:f[3],why:f[1]+' 상태를 고치려는 변경입니다.',yes:f[0]+'이 사라진다',no:f[0]+'이 그대로 남는다'});return}
- else if(id==='new'){halt();const o=bean().inp;Object.assign(S,{kind:'single',beans:[hold({...EMPTY,fcbt:o.fcbt,scbt:o.scbt,use:o.use})],i:0,mix:hold(null),ex:false,ai:[],rat:[],defs:[],score:'',memo:'',cur:null,q:'',mp:0,mode:S.mode==='ref'?'rao':S.mode});fill();up();$('q').focus();return}
+ else if(id==='new'){halt();const o=bean().inp;Object.assign(S,{kind:'single',beans:[hold({...EMPTY,fcbt:o.fcbt,scbt:o.scbt,use:o.use})],i:0,mix:hold(null),ex:false,ai:[],rat:[],defs:[],score:'',memo:'',cur:null,q:'',out:'200',mp:0,mode:S.mode==='ref'?'rao':S.mode});fill();up();$('q').focus();return}
  else return;
  up();if(id&&$(id))$(id).focus();else for(const k of['k','c','b','m','p','g','f','ref'])if(d[k])document.querySelector(`[data-${k}="${d[k]}"]`)?.focus()});
 $('cmp').addEventListener('click',e=>{const q=e.target.closest('[data-row]');if(q){S.pt=q.dataset.row;S.ai=[];up()}});
