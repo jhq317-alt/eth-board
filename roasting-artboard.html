@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#21170f,#f3ece4);--mute:light-dark(#6a5c50,#b5a799);--line:light-dark(#dcd3ca,#3d332b);--soft:light-dark(#f2f5ec,#1f211a);--leaf:light-dark(#22573e,#1c4835);--leafink:light-dark(#22573e,#8fd0a9);--hot:light-dark(#cf3517,#ff7a5a);--field:light-dark(#fff,#221c17)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#21170f,#f3ece4);--mute:light-dark(#6a5c50,#b5a799);--line:light-dark(#dcd3ca,#3d332b);--soft:light-dark(#f2f5ec,#1f211a);--leaf:light-dark(#22573e,#1c4835);--leafink:light-dark(#22573e,#8fd0a9);--hot:light-dark(#cf3517,#ff7a5a);--field:light-dark(#fff,#221c17);--log:light-dark(#1565c0,#7ab8ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
@@ -71,7 +71,7 @@ header .in{display:block}.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-it
 <div class="row seg" id="modes" role="group" aria-label="설계 방식"></div>
 <div class="row" id="pts" role="group" aria-label="로스팅 포인트"></div><p id="rec"></p><div id="refbox"><p id="ref"></p><details><summary>다른 기록 고르기·직접 넣기</summary><div id="refs"></div><div class="ask"><input id="refin" aria-label="참고할 기록" placeholder="예: 1차 171.5 8:07 배출 176.5 9:41"><button type="button" id="refgo">적용</button></div><p class="sub" id="refst" role="status"></p><p class="sub">온도계가 서로 달라 시간과 크랙 뒤 상승 폭만 가져옵니다.</p></details></div>
 <svg id="chart" role="img" aria-label="빈 온도와 상승률 곡선"></svg>
-<div id="read"></div><div class="key" id="key"></div><div class="row" style="margin-top:14px"><button type="button" class="go" id="pcopy">프로파일 복사</button><a target="_blank" rel="noopener" href="https://connect.roestcoffee.com/machine/flneset/profiles/create">ROEST Connect 열기</a></div><p class="sub" id="sendn" role="status"></p><details id="how"><summary>로이스트에 붙여넣는 법</summary><ol><li>처음 한 번: <a id="bm" draggable="true">로이스트 붙여넣기</a> 버튼을 Chrome 북마크바로 끌어다 놓습니다. 안 되면 <button type="button" id="bmc">코드 복사</button> 후 새 북마크의 주소에 넣으세요.</li><li>프로파일 복사 → ROEST Connect 열기 → 북마크 누르기 → Create profile</li></ol><pre id="ptext"></pre></details><div id="warn"></div><details id="chk"><summary id="chks"></summary><div id="chkl"></div></details>
+<div id="read"></div><div class="key" id="key"></div><div class="row" style="margin-top:14px"><button type="button" class="go" id="pcopy">프로파일 복사</button><button type="button" id="golog">로그 넣고 고치기</button><a target="_blank" rel="noopener" href="https://connect.roestcoffee.com/machine/flneset/profiles/create">ROEST Connect 열기</a></div><p class="sub" id="sendn" role="status"></p><details id="how"><summary>로이스트에 붙여넣는 법</summary><ol><li>처음 한 번: <a id="bm" draggable="true">로이스트 붙여넣기</a> 버튼을 Chrome 북마크바로 끌어다 놓습니다. 안 되면 <button type="button" id="bmc">코드 복사</button> 후 새 북마크의 주소에 넣으세요.</li><li>프로파일 복사 → ROEST Connect 열기 → 북마크 누르기 → Create profile</li></ol><pre id="ptext"></pre></details><div id="warn"></div><details id="chk"><summary id="chks"></summary><div id="chkl"></div></details>
 </div></div></section>
 
 <style>
@@ -83,6 +83,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{f
 #why>div{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 #bcards .k{display:inline-block;min-width:44px;color:var(--mute);font-size:14px}#bcards .pf{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:4px 0}#bcards button{margin:0;padding:8px 12px}#bwarn p{color:var(--hot);font-size:15px;margin-top:4px}#btest{padding-left:20px;margin:8px 0 0;font-size:15px}#btest li{margin:4px 0}#adj{max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:10px}#adj .row{flex-wrap:nowrap;justify-content:space-between}#adj .row button{width:44px;padding:0;font-size:20px}
 #taste{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}#taste span{font-size:14px}#taste i{display:block;height:10px;background:var(--line);margin-top:4px}#taste u{display:block;height:100%;background:var(--leafink)}
+#lgin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;align-items:end}#lgfcl{font-size:14px;color:var(--mute)}#lgsee{padding-left:20px;margin:8px 0 0}#lgsee li{margin:6px 0}#lgfix{margin-top:8px}#lgfix p{margin:6px 0}#lgfix b.big{font-size:22px}#lgtx{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font:inherit}#lglegend i{display:inline-block;width:26px;border-top:3px dotted var(--log);margin-inline-end:8px;vertical-align:middle}#p-log.drag{outline:3px dashed var(--log);outline-offset:-4px}@media(max-width:420px){#lgin{grid-template-columns:1fr 1fr}}
 #hyp article{padding:12px 0;border-bottom:1px solid var(--line)}#hyp p{font-size:15px;margin-top:2px}#hyp .no{color:var(--hot)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:14px}.cards article{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:15px}.cards article.on{border:2px solid var(--hot)}.cards button{margin-top:auto}.cards b.big{font-size:19px}
 .ask{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
@@ -92,6 +93,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{f
 <div class="in">
 <div class="pane" id="p-pts" role="tabpanel"><table id="cmp"><thead><tr><th>포인트<th>Agtron<th>배출<th>총 시간<th>발달</tr></thead><tbody></tbody></table><p class="sub">배출 온도는 추정 시작값입니다. 홀빈 Agtron으로 최종 판정하세요.</p></div>
 <div class="pane" id="p-sheet" role="tabpanel" hidden><div id="adj"></div><details><summary>시간별 표</summary><p class="sub" id="fan"></p><table id="sheet"><thead><tr><th>시간<th>BT °C<th>RoR<th>구간</tr></thead><tbody></tbody></table></details><details><summary>이 값을 고른 이유</summary><div id="why"></div></details></div>
+<div class="pane" id="p-log" role="tabpanel" hidden><h3>로이스트 로그로 고치기</h3><p class="sub">ROEST Connect → Logs → 배치 번호 → CSV로 받은 파일을 넣으세요. 이 프로파일로 볶은 로그여야 합니다.</p><p class="sub" id="lgwho"></p><div class="row" style="margin-top:10px"><button type="button" class="go" id="lgpick">로그 파일 고르기</button><input type="file" id="lgf" accept=".csv,text/csv,text/plain" hidden><span class="sub" id="lgst" role="status"></span></div>
+<details id="lgp"><summary>파일 없이 붙여넣거나 직접 적기</summary><textarea id="lgtx" rows="4" aria-label="로그 내용" placeholder="CSV 내용 전체, 또는 1차 196 8:07 배출 206 9:41"></textarea><div class="row"><button type="button" id="lgread">읽기</button></div></details>
+<div id="lgout" hidden><p id="lgname" style="margin-top:16px;font-weight:600"></p><p class="sub" id="lglegend"><i></i>위 곡선의 파란 점선이 실제 로그입니다.</p>
+<div class="two" style="margin-top:12px"><div><table id="lgt"></table><div id="lgin"><label><span id="lgfcl">1차 크랙 (분:초)</span><input id="lgfc" placeholder="8:05"></label><label>홀빈 Agtron<input id="lgag" type="number" inputmode="decimal" step="any"></label><label>볶은 뒤 무게 (g)<input id="lgwt" type="number" inputmode="decimal" step="any"></label></div></div>
+<div><h3>로그에서 보이는 것</h3><ul id="lgsee"></ul><h3>다음 프로파일</h3><div id="lgfix"></div></div></div><div class="row" style="margin-top:16px"><button type="button" id="lgdel">로그 빼기</button></div><p class="sub">판단 기준은 스콧 라오의 책이고, 경고를 띄우는 폭과 고치는 양은 추정입니다.</p></div></div>
 <div class="pane" id="p-exp" role="tabpanel" hidden><div class="row" id="goals" role="group" aria-label="원하는 방향"></div><form id="ask" class="ask" hidden><input id="wish" aria-label="원하는 맛" placeholder="예: 복숭아 향은 살리고 떫은맛은 줄이기"><button class="go" id="ai">Claude로 만들기</button></form><p id="aist" class="sub" role="status"></p><div id="exps" class="cards"></div></div>
 <div class="pane two" id="p-cup" role="tabpanel" hidden><div><div id="btw"><h3>섞어서 맛보는 순서</h3><ol id="btest"></ol></div><h3>커핑 가설</h3><div id="taste" style="margin-top:12px"></div><p class="sub" id="hsub"></p><div id="hyp"></div></div>
 <div><h3>커핑 결과</h3><p class="sub">거슬린 맛을 고르세요.</p><div class="row" id="defs" style="margin-top:10px"></div><div id="fix" style="margin-top:10px"></div><div style="display:grid;grid-template-columns:90px 1fr;gap:10px;margin-top:12px"><label>점수<input id="score" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label>메모<input id="memo"></label></div><div class="row" style="margin-top:12px"><button id="cupsave">커핑 결과 저장</button><span id="cupst" role="status"></span></div><p class="sub" id="cupto"></p></div></div>
@@ -213,14 +219,14 @@ function calc(pid,tw=S.tw,I=S.inp){
 }
 const base=()=>calc(S.pt,T0()),touched=()=>Object.values(S.tw).some(Boolean);
 const origin=()=>org(S.inp),asc=t=>/^[\x20-\x7e]+$/.test(t||'')?t:'';
-const pname=()=>{const I=S.inp;return [...new Set([origin()[1],I.en?.region||asc(I.region),I.en?.farm||asc(I.farm)])].concat([pre()?'PreBlend':P[I.proc][1],PT.find(p=>p.id===S.pt).en,{rao:'Rao',roest:'Roest',ref:refOf(I)?'Ref':'Rao'}[S.mode],touched()?'Test':'v1','gh']).filter(Boolean).join(' ')};
+const pname=()=>{const I=S.inp;return [...new Set([origin()[1],I.en?.region||asc(I.region),I.en?.farm||asc(I.farm)])].concat([pre()?'PreBlend':P[I.proc][1],PT.find(p=>p.id===S.pt).en,{rao:'Rao',roest:'Roest',ref:refOf(I)?'Ref':'Rao'}[S.mode],act().ver>1?'v'+act().ver:touched()?'Test':'v1','gh']).filter(Boolean).join(' ')};
 const LOSS={light:13,lm:14.5,sca:15.5,med:16.5,md:18,dark:20};
 
 // 차트
 let hover=null;
 function draw(){
  const el=$('chart'),w=el.clientWidth,h=el.clientHeight;if(!w)return;
- const all=PT.map(p=>calc(p.id,p.id===S.pt?S.tw:T0())),c=all.find(x=>x.p.id===S.pt),bs=touched()?base():null,tm=Math.ceil(Math.max(...all.map(x=>x.total))+.3);
+ const all=PT.map(p=>calc(p.id,p.id===S.pt?S.tw:T0())),c=all.find(x=>x.p.id===S.pt),bs=touched()?base():null,lg=hlog()?.c?hlog():null,tm=Math.ceil(Math.max(lg?lg.tot:0,...all.map(x=>x.total))+.3);
  const L=36,R=w-10,T=26,B=h*.66,T2=B+44,B2=h-26,x=t=>L+(R-L)*t/tm,y=v=>B-(v-80)/(240-80)*(B-T),rm=40,z=v=>B2-v/rm*(B2-T2);
  const line=(f,a,b,Y)=>{let s='';for(let i=0;i<=120;i++){const t=a+(b-a)*i/120;s+=(i?'L':'M')+x(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}return s};
  let s='<defs><linearGradient id="bean">'+[[0,'#7f9a63'],[c.ye/c.total*.7,'#a9a85c'],[c.ye/c.total,'#d0a24c'],[c.fc/c.total,'#b5803f'],[1,c.p.c]].map(a=>`<stop offset="${a[0]}" stop-color="${a[1]}"/>`).join('')+'</linearGradient></defs>';
@@ -233,6 +239,7 @@ function draw(){
  for(const o of all)if(o!==c)s+=`<path d="${line(o.bt,o.tpT,o.total,y)}" fill="none" stroke="var(--mute)" stroke-opacity=".55"/>`;
  if(bs)s+=`<path d="${line(bs.bt,0,bs.total,y)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 5"/><path d="${line(bs.ror,bs.tpT,bs.total,z)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
  s+=`<path d="${line(c.bt,0,c.total,y)}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="${line(c.ror,c.tpT,c.total,z)}" fill="none" stroke="var(--leafink)" stroke-width="3"/>`;
+ if(lg){const k=readout(lg,hplan()).m.tpT+.5;s+=`<path d="${line(t=>lbt(lg,t),0,lg.tot,y)}" fill="none" stroke="var(--log)" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><path d="${line(t=>clamp(lror(lg,t),0,42),k,lg.tot-.1,z)}" fill="none" stroke="var(--log)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>`}
  if(c.end>=c.SC-2)s+=`<path d="M${L} ${y(c.SC)}H${R}" stroke="var(--hot)" stroke-dasharray="2 5" stroke-width="2"/>`+tx(L+(R-L)*.3,y(c.SC)-6,'2차 크랙 '+(num(S.inp.scbt,0)?'':'예상 ')+c.SC+'°','start','var(--hot)');
  s+=`<path d="M${x(c.fc)} ${y(c.FC)}V${B2}" stroke="var(--hot)" stroke-width="2"/>`;
  const dot=(t,v,n,dx,dy,a,f='var(--ink)')=>`<circle cx="${x(t)}" cy="${y(v)}" r="5" fill="${f==='#21170f'?'var(--ink)':f}" stroke="var(--bg)" stroke-width="2"/>`+tx(x(t)+dx,y(v)+dy,n,a,f,'font-weight="600"');
@@ -260,8 +267,8 @@ function render(){
  fitBatch();
  const I=S.inp,c=calc(S.pt),o=origin(),pr=pre()?'블렌드':P[I.proc][0],bl=S.kind==='blend',rc=rec(I),pn=id=>PT.find(p=>p.id===id);
  $('sample').textContent=S.ex?'예시 생두입니다.':pre()?'섞은 생두의 평균값으로 계산합니다.':'';
- const TB=[['pts','포인트'],['sheet','조정'],['cup','커핑'],['exp','실험'],['lib','저장']];if(!TB.some(t=>t[0]===S.tab))S.tab='pts';
- $('tabs').firstElementChild.innerHTML=TB.map(([k,n])=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-selected="${S.tab===k}" aria-controls="p-${k}">${n}</button>`).join('');for(const k of['pts','sheet','cup','exp','lib'])$('p-'+k).hidden=S.tab!==k;
+ const TB=[['pts','포인트'],['sheet','조정'],['log','로그'],['cup','커핑'],['exp','실험'],['lib','저장']];if(!TB.some(t=>t[0]===S.tab))S.tab='pts';
+ $('tabs').firstElementChild.innerHTML=TB.map(([k,n])=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-selected="${S.tab===k}" aria-controls="p-${k}">${n}</button>`).join('');for(const k of['pts','sheet','log','cup','exp','lib'])$('p-'+k).hidden=S.tab!==k;
  $('kinds').innerHTML=[['single','싱글'],['blend','블렌드']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${S.kind===k}">${n}</button>`).join('');
  const go=ready2(),nmb=(b,i)=>b.inp.name||(b.inp.country?b.inp.country+' 생두':(i+1)+'번 생두');
  $('comps').innerHTML=bl?S.beans.map((b,i)=>`<div class="${i===S.i?'on':''}"><button type="button" data-c="${i}" aria-pressed="${i===S.i}" style="background:none;color:inherit">${i+1}. ${esc(filled(b)?nmb(b,i):'비어 있음')}<small>${filled(b)?esc([b.inp.country,b.info?.noProc?'가공 확인 필요':P[b.inp.proc][0],b.inp.alt&&b.inp.alt+'m'].filter(Boolean).join(' · ')):i===S.i?'위에서 이름으로 찾거나 아래에 입력하세요':'눌러서 입력하세요'}</small></button>${S.beans.length>2?`<button type="button" data-rm="${i}" aria-label="${esc(nmb(b,i))} 빼기">×</button>`:''}</div>`).join('')+(S.beans.length<5?'<button type="button" id="addb">+ 생두 추가</button>':''):'';
@@ -274,7 +281,7 @@ function render(){
   const sm=simple(w);$('rsum').textContent='비율 '+w.map(x=>r1(x*100)).join(' : ')+(sm?` (약 ${sm.join(' : ')})`:'')}
  const nf=bean().info,F=$('info');F.hidden=!nf;if(nf){const q=bean().inp,f=[['산지',[q.country,q.region].filter(Boolean).join(' ')],['농장·생산자',q.farm],['가공',nf.noProc?'':nf.proc||P[q.proc][0]],['품종',q.variety],['고도',nf.alt||(q.alt&&q.alt+'m')],q.notes?['컵노트',q.notes]:['산지 향미 경향',org(q)[4]],['수분',q.moist&&q.moist+'%'],['밀도',q.dens&&q.dens+'g/L'],...(nf.more||[])];
   const op=F.querySelector('details')?.open!==false;F.innerHTML=`<details${op?' open':''}><summary>${esc(q.name||'찾은 생두')}: 추천 ${pn(rec(q).id).n}</summary><p class="sub">${esc(nf.sum)}</p><div class="facts">${f.filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>${f.some(x=>!x[1])?`<p class="sub">확인 필요: ${f.filter(x=>!x[1]).map(x=>x[0]).join(', ')}</p>`:''}<p class="sub">${nf.src.length?nf.src.map(u=>`<a href="${esc(u.url)}">${esc(u.title||u.url)}</a>`).join(', '):'웹 출처가 없으니 판매처 정보와 비교해 주세요.'}</p></details>`}
- refView();$('modes').innerHTML=Object.entries(MODE).filter(([k])=>k!=='ref'||S.mode==='ref'||live().some(b=>refOf(b.inp))).map(([k,n])=>`<button type="button" data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('');
+ logView();refView();$('modes').innerHTML=Object.entries(MODE).filter(([k])=>k!=='ref'||S.mode==='ref'||live().some(b=>refOf(b.inp))).map(([k,n])=>`<button type="button" data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('');
  $('pts').innerHTML=PT.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${S.pt===p.id}">${p.n}${p.id===rc.id?'<small>추천</small>':''}</button>`).join('');
  $('rec').innerHTML=`추천 <b>${pn(rc.id).n}</b>: ${esc(rc.why)}`;
  $('key').innerHTML=[[c.ch+'°C','투입'],[mmss(c.fc),'1차 크랙'],[c.end+'°C','배출'],[mmss(c.total),'총 시간'],[c.dt.toFixed(1)+'%','발달 비율']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
@@ -404,8 +411,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.r){const x=ratios()[d.r];S.beans.forEach((q,i)=>{q.pct=x.p[i];if(x.pts&&S.bm==='post'){q.pt=x.pts[i];q.tw=T0();q.exp=null}});S.cur=null}
  else if(d.ref){S.inp.ref.on=+d.ref;S.mode='ref';clr();S.cur=null}
  else if(id==='refgo'){const t=typed($('refin').value);$('refst').textContent=t?'직접 넣은 기록으로 맞췄습니다.':'온도 2개와 시간 2개를 확인하세요. 예: 1차 171.5 8:07 배출 176.5 9:41';if(!t)return;setRef(bean(),[{...t,mine:1,n:'직접 넣은 기록',c:'',p:null,u:'',m:'',ag:0}]);S.mode='ref';clr();S.cur=null}
- else if(d.m){S.mode=d.m;S.mp=1;for(const h of[...S.beans,S.mix]){h.tw=T0();h.exp=null}}
- else if(d.p){S.pt=d.p;S.ai=[]}else if(d.g)S.goal=d.g;
+ else if(d.m){S.mode=d.m;S.mp=1;for(const h of[...S.beans,S.mix]){h.tw=T0();h.exp=null;h.ver=1}}
+ else if(d.p){if(d.p!==S.pt)act().ver=1;S.pt=d.p;S.ai=[]}else if(d.g)S.goal=d.g;
  else if(d.a){const v=V[d.a];S.tw[d.a]=clamp(S.tw[d.a]+d.d*v[2],-v[3],v[3]);S.exp=null}
  else if(id==='reset')clr();else if(d.e){use(EXP()[d.e]);return}
  else if(d.f){S.defs=S.defs.includes(d.f)?S.defs.filter(x=>x!==d.f):[...S.defs,d.f]}
@@ -429,11 +436,101 @@ $('chart').addEventListener('pointermove',e=>{const r=$('chart').getBoundingClie
 $('chart').addEventListener('pointerleave',()=>{hover=null;draw()});
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
 
+// ---- 로스팅 로그: ROEST Connect CSV를 읽어 계획과 비교하고 다음 프로파일을 고친다
+function readLog(txt,name=''){
+ const raw=String(txt||'').replace(/^\ufeff/,'').trim(),tp=typed(raw);
+ if(!/bean/i.test(raw.slice(0,2000))&&tp)return{n:'직접 적은 기록',at:Date.now(),c:null,fc:tp.f,fB:tp.fT,tot:tp.d,end:tp.dT,src:'typed'};
+ const L=raw.split(/\r?\n/).filter(x=>x.trim());if(L.length<20)throw'로그 내용이 너무 짧습니다. ROEST Connect에서 받은 CSV 파일인지 확인하세요.';
+ const sep=[',',';','\t'].sort((a,b)=>L[0].split(b).length-L[0].split(a).length)[0],cut=l=>l.split(sep).map(x=>x.trim().replace(/^"|"$/g,'')),H=cut(L[0]),col=re=>H.findIndex(h=>re.test(h)),
+  B=col(/^bean ?temp/i),Ti=col(/^time/i),Ev=col(/^event/i),Ta=col(/^target/i),In=col(/^inlet ?temp/i),Cr=col(/^total cracks/i);
+ if(B<0)throw'콩 온도(Bean temp) 열이 없습니다. ROEST Connect의 로그 CSV를 넣으세요.';
+ const F=/°?F\)/.test(H[B]),nn=v=>{const n=parseFloat(sep===','?v:String(v).replace(',','.'));return Number.isFinite(n)?n:null},deg=v=>v==null?null:F?(v-32)/1.8:v,tm=v=>/^\d+:\d+/.test(v)?v.split(':').reduce((a,x)=>a*60+ +x,0):nn(v);
+ let R=L.slice(1).map((l,i)=>{const q=cut(l);return{t:Ti<0?i:tm(q[Ti]),b:deg(nn(q[B])),e:Ev<0?'':q[Ev]||'',g:Ta<0?null:deg(nn(q[Ta])),n:In<0?null:deg(nn(q[In])),k:Cr<0?null:nn(q[Cr])}}).filter(r=>r.t!=null&&r.b!=null&&r.b>20&&r.b<320);
+ if(R.length<20)throw'읽을 수 있는 온도 기록이 부족합니다.';
+ // ROEST는 시간을 1/1000초로 적는다
+ if(R[R.length-1].t-R[0].t>5000)R=R.map(r=>({...r,t:r.t/1000}));
+ const ch=R.findIndex(r=>/charge/i.test(r.e));if(ch>0)R=R.slice(ch);const t0=R[0].t;R=R.map(r=>({...r,t:(r.t-t0)/60}));
+ const dr=R.findIndex((r,i)=>i>10&&/drop|end of roast/i.test(r.e));if(dr>0)R=R.slice(0,dr+1);else{const mx=R.reduce((a,r,i)=>r.t>3&&r.b>R[a].b?i:a,R.findIndex(r=>r.t>3));if(mx>0&&R[mx].b-R[R.length-1].b>6)R=R.slice(0,mx+1)}
+ const tot=R[R.length-1].t;if(!(tot>=3&&tot<=25))throw`로스팅 시간이 ${mmss(Math.max(0,tot))}로 읽혀 분석할 수 없습니다. 끝까지 기록된 로그인지 확인하세요.`;
+ const at=t=>{let i=R.findIndex(r=>r.t>=t);if(i<0)return R[R.length-1].b;if(!i)return R[0].b;const a=R[i-1],b=R[i];return a.b+(b.b-a.b)*((t-a.t)/((b.t-a.t)||1))},c=[];for(let s=0;s<=tot*60+.01;s+=2)c.push(Math.round(at(s/60)*10)/10);
+ const ev=re=>R.find(r=>re.test(r.e)),f=ev(/first ?crack/i),y=ev(/yellow/i),kE=R[R.length-1].k;let fc=f?f.t:null,est=0;
+ if(fc==null&&kE>=10){const q=R.find(r=>r.k>=Math.max(3,kE*.1));if(q&&q.t>tot*.5&&q.t<tot){fc=q.t;est=1}}
+ const G=R.filter(r=>r.g>0&&r.t>2);let kind='';if(G.length>20){const d=k=>G.reduce((a,r)=>a+Math.abs(r.g-(r[k]??999)),0)/G.length;kind=d('b')<=d('n')?'bean':'air'}
+ const bt=name.replace(/\.csv$/i,'').slice(0,80);
+ return{n:bt||'붙여넣은 로그',at:Date.now(),c,fc,fB:null,est,ye:y?y.t:null,tot,end:R[R.length-1].b,kind,tg:kind==='bean'?G.filter((_,i)=>i%15===0).map(r=>[+r.t.toFixed(2),+r.g.toFixed(1)]):null,src:'csv'}}
+const lbt=(g,t)=>{const c=g.c,i=clamp(t*30,0,c.length-1),k=Math.floor(i);return c[k]+((c[k+1]??c[k])-c[k])*(i-k)},
+// 앞뒤 20초 기록으로 구한 기울기(잡음에 덜 흔들리게)
+lror=(g,t)=>{const c=g.c,i=Math.round(t*30),a=Math.max(0,i-10),b=Math.min(c.length-1,i+10),n=b-a+1;if(n<5)return 0;let mx=(a+b)/2,my=0,p=0,q=0;for(let k=a;k<=b;k++)my+=c[k]/n;for(let k=a;k<=b;k++){p+=(k-mx)*(c[k]-my);q+=(k-mx)**2}return p/q*30};
+const planOf=c=>({ch:c.ch,tpT:c.tpT,tpB:c.tpB,ye:c.ye,fc:c.fc,FC:c.FC,end:c.end,total:c.total,dt:c.dt,pt:c.p.id,s:Array.from({length:Math.floor(c.total*6)+1},(_,i)=>+c.bt(i/6).toFixed(1))});
+function readout(g,p){
+ const m={ch:null,tpT:null,tpB:null,ye:g.ye??null,fc:g.fc,FC:g.fB??(g.fc!=null&&g.c?lbt(g,g.fc):null),end:g.end,total:g.tot},F=[];m.dt=g.fc!=null?(g.tot-g.fc)/g.tot*100:null;
+ if(!g.c)return{m,F,mid:null};
+ let k=0;for(let i=0;i<Math.min(g.c.length,105);i++)if(g.c[i]<g.c[k])k=i;m.ch=g.c[0];m.tpT=k/30;m.tpB=g.c[k];
+ // RoR 모양: 터닝포인트 직후는 센서 지연 때문에 빼고 본다
+ const T=[];for(let t=m.tpT+.75;t<=g.tot-.25;t+=1/12)T.push([t,lror(g,t)]);if(T.length<20)return{m,F,mid:null};
+ let pk=0;T.forEach((a,i)=>{if(a[0]<g.tot*.5&&a[1]>T[pk][1])pk=i});const A=T.slice(pk);
+ let lo=A[0],up=null;for(const a of A){if(a[1]<lo[1])lo=a;if(a[1]-lo[1]>(up?up[3]-up[1]:0))up=[lo[0],lo[1],a[0],a[1]]}
+ if(up&&up[3]-up[1]>=2.5)F.push({k:'up',t:up[0],u:up[2],x:`${mmss(up[0])}부터 RoR이 ${up[1].toFixed(0)}에서 ${up[3].toFixed(0)}로 다시 올랐습니다. 덜 익은 맛(풋내·짭짤함)이 나기 쉽습니다.`});
+ let cr=null;A.forEach((a,i)=>{const b=A[i+9];if(b&&a[0]>m.tpT+2){const d=a[1]-b[1];if(d>=4&&d>=a[1]*.45&&d>(cr?.d||0))cr={d,a,b}}});
+ if(cr)F.push({k:'crash',t:cr.a[0],x:`${mmss(cr.a[0])}부터 45초 사이 RoR이 ${cr.a[1].toFixed(0)}에서 ${cr.b[1].toFixed(0)}로 급하게 떨어졌습니다. 단맛이 줄고 밋밋해지기 쉽습니다.`});
+ const lim=g.fc??g.tot*.8;let fl=null;for(let i=0;i<A.length&&!fl;i++){const w=A.slice(i,i+18);if(w.length<18||w[17][0]>lim||w[0][0]<m.tpT+2)continue;const av=q=>q.reduce((x,y)=>x+y[1],0)/q.length,pr=t=>{const i=clamp(Math.round(t*6),2,p.s.length-3);return(p.s[i+2]-p.s[i-2])*1.5},dr=av(w.slice(0,6))-av(w.slice(12)),pd=pr(w[2][0])-pr(w[14][0]);if(pd>.8&&Math.abs(dr)<=Math.min(.8,pd*.4))fl=w[0]}
+ if(fl&&!(up&&F.some(q=>q.k==='up')&&Math.abs(up[0]-fl[0])<1.6))F.push({k:'flat',t:fl[0],x:`${mmss(fl[0])}부터 1분 30초쯤 RoR이 ${fl[1].toFixed(0)}에서 멈춰 있었습니다. 종이·지푸라기 맛이 나기 쉽습니다.`});
+ // 크랙 전까지 계획보다 얼마나 높거나 낮았는지
+ let s=0,n=0;const e=Math.min(p.fc,g.fc??p.fc,g.tot);for(let t=Math.max(p.tpT,m.tpT)+.75;t<e;t+=1/6){const q=p.s[Math.round(t*6)];if(q!=null){s+=lbt(g,t)-q;n++}}
+ return{m,F,mid:n>6?s/n:null}}
+// 이 로그가 지금 계획으로 볶은 것인지
+function sameRun(g,p){if(!g.c)return true;if(g.kind==='air')return false;if(g.tg?.length>3){const d=g.tg.map(([t,v])=>{const q=p.s[Math.round(t*6)];return q==null?0:Math.abs(v-q)});return d.reduce((a,b)=>a+b,0)/d.length<6}return null}
+const AGR={light:[71,80],lm:[61,70],sca:[57,59],med:[51,56],md:[41,50],dark:[35,40]};
+function nextOf(g,p){const r=readout(g,p),{m,F,mid}=r,same=sameRun(g,p),fb=num(S.inp.fcbt,196),cal=m.FC!=null&&m.FC>=180&&m.FC<=215&&Math.abs(m.FC-fb)>=1&&!g.est?Math.round(m.FC*2)/2:null,C=[],has=k=>F.find(q=>q.k===k),ag=num(g.ag,0),W=AGR[p.pt],rao=S.mode!=='roest';
+ const add=(v,a,why,yes,no)=>{const x=V[v],now=num(act().tw[v],0),to=clamp(now+a,-x[3],x[3]);if(!C.some(q=>q.v===v)&&Math.abs(to-now)>=x[2]*.99)C.push({v,a:Math.round((to-now)*10)/10,why,yes,no})};
+ if(same!==false){
+  if(mid!=null&&mid<=-3)add('charge',5,`크랙 전까지 콩 온도가 계획보다 평균 ${(-mid).toFixed(0)}°C 낮았습니다. 초반 에너지가 모자라면 뒤에서 만회하느라 RoR이 다시 오릅니다.`,'초반 온도가 계획선에 붙고 후반 RoR이 덜 오른다','콩 표면이 그을린다');
+  else if(mid!=null&&mid>=3)add('charge',-5,`크랙 전까지 콩 온도가 계획보다 평균 ${mid.toFixed(0)}°C 높았습니다. 초반 열을 줄입니다.`,'초반 온도가 계획선에 붙는다','풋내가 난다');
+  if(has('flat')||has('crash'))add('fc',-15,'RoR이 멈추거나 급하게 떨어졌습니다. 초반 기울기를 키우고 1차 크랙에 조금 일찍 닿게 해 중간에 늘어지지 않게 합니다.','RoR이 매끄럽게 줄고 단맛이 살아난다','산미만 날카로워진다');
+  if(has('up'))add('dev',10,'후반 RoR이 다시 올랐습니다. 크랙 뒤 시간을 늘려 마지막에 필요한 RoR을 낮춥니다.','후반 RoR이 계속 줄고 풋내가 사라진다','향이 밋밋해진다');
+  if(m.dt!=null&&cal==null){const lo=rao&&S.mode==='rao'?19.5:p.dt-2.5,hi=S.mode==='rao'&&!PT.find(q=>q.id===p.pt).dk?25.5:p.dt+2.5;if(m.dt<lo||m.dt>hi){const x=(p.dt/100*m.fc/(1-p.dt/100)-(m.total-m.fc))*60,a=clamp(Math.round(Math.abs(x)/5)*5,5,20)*Math.sign(x);add('dev',a,`실제 발달 비율이 ${m.dt.toFixed(1)}%로 계획(${p.dt.toFixed(1)}%)과 달랐습니다.`,a>0?'속까지 익어 풋내가 없다':'향과 산미가 또렷해진다',a>0?'향이 밋밋해진다':'풋내가 난다')}}
+  if(ag&&(ag<W[0]||ag>W[1])){const q=ag<W[0]?W[0]-ag:ag-W[1],a=clamp(Math.round((q*.4+.5)*2)/2,.5,4)*(ag>W[1]?1:-1);add('end',a,`홀빈 Agtron이 ${ag}로 목표(${PT.find(q=>q.id===p.pt).ag})보다 ${ag>W[1]?'밝습니다':'어둡습니다'}. 온도 폭은 추정입니다.`,'다음 배치의 Agtron이 목표에 들어온다','Agtron이 반대쪽으로 벗어난다')}
+ }
+ return{...r,same,cal,C,ag,W}}
+const hlog=()=>act().log||null,hplan=()=>hlog()?.plan||planOf(calc(S.pt));
+function logView(){const g=hlog(),pr=act().prev;$('lgwho').textContent=S.kind==='blend'&&!pre()?`${bean().inp.name||'지금 고른 생두'}의 로그입니다. 다른 생두는 위 카드에서 고르세요.`:'';$('lgout').hidden=!g;$('lglegend').hidden=!g?.c;if(!g)return;
+ const p=hplan(),N=nextOf(g,p),{m,F}=N,o=(v,f)=>v==null?'-':f(v),d1=v=>v.toFixed(1)+'°C',pn=PT.find(x=>x.id===p.pt).n;
+ $('lgname').textContent=`${g.n} · ${pn} 계획과 비교`;
+ for(const[id,v]of[['lgfc',g.fc!=null?mmss(g.fc):''],['lgag',g.ag||''],['lgwt',g.wt||'']])if(document.activeElement!==$(id))$(id).value=v;
+ $('lgfcl').textContent=g.est?'1차 크랙 (크랙 수로 추정)':'1차 크랙 (분:초)';
+ const rows=[['투입',d1,'ch'],['터닝포인트',d1,'tpB'],['터닝포인트 시간',mmss,'tpT'],['황변',mmss,'ye'],['1차 크랙',mmss,'fc'],['1차 크랙 온도',d1,'FC'],['배출',d1,'end'],['총 시간',mmss,'total'],['발달 비율',v=>v.toFixed(1)+'%','dt']].filter(r=>m[r[2]]!=null);
+ $('lgt').innerHTML=`<thead><tr><th><th>계획<th>실제${pr?'<th>지난 로그':''}</tr></thead><tbody>`+rows.map(([n,f,k])=>`<tr><td>${n}<td>${o(p[k],f)}<td><b>${o(m[k],f)}</b>${pr?`<td>${o(pr[k],f)}`:''}</tr>`).join('')+'</tbody>';
+ const bw=num(S.inp.batch,120),wt=num(g.wt,0),ls=wt&&wt<bw?(1-wt/bw)*100:0,see=[...F.map(f=>f.x)];
+ if(N.same===false)see.unshift(g.kind==='air'?'공기 온도(Inlet·Air) 방식으로 볶은 로그입니다. 결과는 비교할 수 있지만 계획선을 따라간 것이 아니라서 투입·시간은 고치지 않습니다.':'이 로그의 목표선이 지금 계획과 많이 다릅니다. 다른 프로파일로 볶은 로그라면 포인트와 생두를 먼저 맞춰 주세요.');
+ if(g.fc==null)see.push('1차 크랙이 기록되지 않았습니다. 시간을 적으면 발달 비율과 크랙 온도까지 비교합니다.');
+ else if(g.est)see.push('1차 크랙 표시가 없어 크랙 수로 추정했습니다. 실제와 다르면 시간을 고쳐 주세요.');
+ if(ls)see.push(`무게 감소 ${ls.toFixed(1)}%.${ls<11?' 책의 1차 크랙 끝 무렵(11~13%)보다 적어 속이 덜 익었을 수 있습니다.':''} 같은 생두끼리만 비교하세요.`);
+ if(!see.length)see.push(g.c?'RoR이 계속 줄었고 큰 문제는 보이지 않습니다.':'시간과 온도만 적은 기록이라 RoR 모양은 알 수 없습니다.');
+ $('lgsee').innerHTML=see.map(x=>`<li>${esc(x)}</li>`).join('');
+ const x=N.C[0],ver=(act().ver||1)+1;
+ if(g.done){$('lgfix').innerHTML=`<div class="now">${esc(g.done)}</div><p class="sub">위의 프로파일 복사로 로이스트에 붙여넣고, 볶은 뒤 새 로그를 넣으세요.</p>`;return}
+ const main=x?`<b class="big">${esc(chg(x))}</b><p>${esc(x.why)}</p><p class="sub">기대: ${esc(x.yes)} / 틀렸다는 신호: ${esc(x.no)}</p>`:'',cal=N.cal!=null?`<p>${x?'함께 ':''}1차 크랙 온도를 ${num(S.inp.fcbt,196)}°C에서 실제 값 <b>${N.cal}°C</b>로 맞춥니다. 배출 온도도 같은 폭만큼 옮겨집니다.</p>`:'';
+ $('lgfix').innerHTML=x||cal?main+cal+`<button type="button" class="go" id="lggo">v${ver} 프로파일 만들기</button>`+(N.C.length>1?`<p class="sub">이번에는 하나만 바꿉니다. 그다음 후보: ${N.C.slice(1).map(q=>esc(chg(q))).join(', ')}</p>`:''):`<p><b>고칠 곳이 없습니다.</b> 같은 프로파일로 커핑해 보고, 거슬리는 맛이 있으면 커핑 탭에서 고르세요.</p>`}
+function applyLog(){const h=act(),g=h.log;if(!g||g.done)return;const p=planOf(calc(S.pt)),N=nextOf(g,p),x=N.C[0];g.plan=p;h.pt=S.pt;
+ if(N.cal!=null)for(const b of S.beans)b.inp.fcbt=String(N.cal);
+ if(x){h.tw={...h.tw,[x.v]:Math.round((h.tw[x.v]+x.a)*10)/10};h.exp={name:'로그 반영',v:x.v,a:x.a,why:x.why,yes:x.yes,no:x.no}}
+ h.ver=(h.ver||1)+1;g.done=`v${h.ver}에 반영했습니다: ${[x&&chg(x),N.cal!=null&&'1차 크랙 온도 '+N.cal+'°C'].filter(Boolean).join(', ')}`;S.cur=null;fill();up();$('chart').scrollIntoView({block:'center'})}
+function putLog(txt,name){try{const g=readLog(txt,name),h=act();S.ex=false;if(h.log){const r=readout(h.log,h.log.plan||planOf(calc(S.pt)));h.prev=Object.fromEntries(Object.entries(r.m).map(([k,v])=>[k,v==null?null:+v.toFixed(3)]))}h.log=g;$('lgst').textContent='';$('lgtx').value='';$('lgp').open=false;up()}catch(e){$('lgst').textContent=typeof e==='string'?e:'로그를 읽지 못했습니다. 파일 형식을 확인하세요.'}}
+const fileLog=async f=>{if(!f)return;if(f.size>8e6){$('lgst').textContent='파일이 너무 큽니다.';return}putLog(await f.text(),f.name)};
+$('lgpick').onclick=()=>$('lgf').click();$('lgf').onchange=e=>{fileLog(e.target.files[0]);e.target.value=''};
+const dz=$('p-log');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');fileLog(e.dataTransfer.files[0])});
+$('lgread').onclick=()=>putLog($('lgtx').value);
+$('lgout').addEventListener('change',e=>{const g=hlog(),v=e.target.value.trim();if(!g)return;
+ if(e.target.id==='lgfc'){const q=/^(\d{1,2})[:분. ]+(\d{1,2})초?$/.exec(v),t=q?+q[1]+q[2]/60:null;if(v&&!(t>1&&t<g.tot)){say('lgst','1차 크랙 시간은 8:05처럼, 배출 시간보다 앞서게 적으세요.');logView();return}g.fc=t;g.est=0;g.fB=null}
+ else if(e.target.id==='lgag')g.ag=v;else if(e.target.id==='lgwt')g.wt=v;up()});
+$('lgout').addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='lggo')applyLog();else if(id==='lgdel'){delete act().log;up()}});
+$('golog').onclick=()=>{S.tab='log';up();$('tabs').scrollIntoView({block:'start'})};
+
 // 저장소
 let db=null,docs=[];
 const say=(i,t)=>{$(i).textContent=t;setTimeout(()=>{if($(i).textContent===t)$(i).textContent=''},5000)};
 function lib(msg){const el=$('lib');if(msg||!docs.length){el.innerHTML=`<p>${msg||'아직 저장한 프로파일이 없습니다.'}</p>`;return}
- el.innerHTML=docs.map(({id,d})=>`<div><div><h3>${esc(d.name||d.inp?.name||d.title||'이름 없음')}</h3><p>${esc(d.title)}${d.exp?' · 실험: '+esc(d.exp.name):''}${d.score?' · '+esc(d.score)+'점':''}${d.memo?' · '+esc(d.memo):''}</p><p>${esc(d.sum)} · ${esc(new Date(d.at).toLocaleDateString('ko-KR'))}</p></div><div class="row"><button type="button" data-open="${esc(id)}">열기</button><button type="button" data-del="${esc(id)}">삭제</button></div></div>`).join('')}
+ el.innerHTML=docs.map(({id,d})=>`<div><div><h3>${esc(d.name||d.inp?.name||d.title||'이름 없음')}</h3><p>${esc(d.title)}${d.exp?' · 실험: '+esc(d.exp.name):''}${d.score?' · '+esc(d.score)+'점':''}${d.memo?' · '+esc(d.memo):''}${(d.beans||[]).some(b=>b.log)||d.mix?.log?' · 로그 있음':''}</p><p>${esc(d.sum)} · ${esc(new Date(d.at).toLocaleDateString('ko-KR'))}</p></div><div class="row"><button type="button" data-open="${esc(id)}">열기</button><button type="button" data-del="${esc(id)}">삭제</button></div></div>`).join('')}
 $('lib').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=docs.find(q=>q.id===(b.dataset.open||b.dataset.del));if(!x)return;
  if(b.dataset.open){const v=conv(x.d);if(!v)return;Object.assign(S,v,{cur:x.id,ex:false,ai:[]});fill();up();scrollTo(0,0)}
  else if(b.textContent==='삭제')b.textContent='정말 삭제';else{b.disabled=true;try{await db.doc('recipes/'+x.id).delete();if(S.cur===x.id)S.cur=null}catch{b.disabled=false;b.textContent='삭제 실패'}}});
@@ -635,7 +732,7 @@ function setRef(h,more=[]){const I=h.inp,M=new Map();for(const r of[...more,...(
  if(top<3&&T.length>1){const f=mid(T.map(r=>r.f)),x=mid(T.map(r=>r.dT-r.fT));L.unshift({med:1,n:`비슷한 기록 ${T.length}개의 중간값`,g:T[0].g,fT:0,dT:x,f,d:f+mid(T.map(r=>r.d-r.f)),u:'',m:[...new Set(T.map(r=>r.m))].join(', '),ag:0})}
  I.ref={on:0,L}}
 const refOf=I=>I.ref?.L?.[I.ref.on]||null;
-function autoMode(){if(S.mp)return;const m=live().some(b=>refOf(b.inp))?'ref':S.mode==='ref'?'rao':S.mode;if(m!==S.mode){S.mode=m;for(const h of[...S.beans,S.mix]){h.tw=T0();h.exp=null}}}
+function autoMode(){if(S.mp)return;const m=live().some(b=>refOf(b.inp))?'ref':S.mode==='ref'?'rao':S.mode;if(m!==S.mode){S.mode=m;for(const h of[...S.beans,S.mix]){h.tw=T0();h.exp=null;h.ver=1}}}
 // 기록이 어느 포인트에 가까운지: 색도가 있으면 색도로, 없으면 크랙 뒤 상승 폭으로 추정
 const ptRef=r=>{const L=PT.filter(p=>!p.dk);if(r.ag)return PT[r.ag>=71?0:r.ag>=60?1:r.ag>=57?2:r.ag>=50.5?3:r.ag>=41?4:5];return L.reduce((a,p)=>Math.abs(p.up-(r.dT-r.fT))<Math.abs(a.up-(r.dT-r.fT))?p:a)};
 function refView(){const I=S.inp,r=refOf(I),el=$('ref');$('refbox').hidden=pre();if(pre())return;
