@@ -162,13 +162,15 @@ function calc(pid,tw=S.tw,I=S.inp){
  ch+=tw.charge;if(tw.charge)cw.push('직접 조정 '+sg(tw.charge));
  add('투입 온도',ch+'°C',cw.join(', ')+'. 가감 폭은 추정입니다.','ROEST','책','추정');
  // 시간
- const tpT=rao||ref?1.25:1,tpB=Math.round(105+(ch-205)*.3);let fc,dev,end,total;
+ const tpT=rao||ref?1.25:1,tpB=Math.round(105+(ch-205)*.3+Math.min(0,FC-196));let fc,dev,end,total;
+ // RoR이 계속 줄어드는 가장 짧은 발달 시간 아래로는 줄이지 않는다
+ const keep1=()=>{const e=Math.round(end*2)/2,m=(e-FC)*2/(1+(p.dk?.8:.6))*(fc-tpT-.25)/(.98*(FC-tpB));if(e>FC&&dev<m){const x=Math.round((m-dev)*60);dev=m;if(x>0)N.push('RoR이 다시 오르지 않도록 발달을 '+x+'초 길게 잡았습니다.')}};
  if(ref){
   const R=ptRef(ref),rise=ref.dT-ref.fT,dv=ref.d-ref.f,up=p.dk?0:p===R?rise:Math.max(2,R.dk?p.up:rise+p.up-R.up);
   fc=clamp(ref.f+(b-100)/300,5,p.dk?11.5*(1-p.dtr):10);end=p.dk?SC+p.sc:FC+up;dev=p.dk?fc/(1-p.dtr)-fc:dv*up/rise;
   // RoR이 계속 줄어들 수 있는 가장 짧은 발달 시간
   const D=fc-tpT,r1m=(FC-tpB)/((D-.5)/2+.65*D),min=(end-FC)/(r1m/(p.dk?1/.9:1.25)),slow=dev<min;if(slow)dev=min;
-  fc+=tw.fc/60;dev+=tw.dev/60;end+=tw.end;total=fc+dev;
+  fc+=tw.fc/60;dev+=tw.dev/60;end+=tw.end;keep1();total=fc+dev;
   add('1차 크랙',mmss(fc)+' / '+FC+'°C',`${ref.n}의 크랙 시간 ${mmss(ref.f)}을 가져왔습니다.${b!==100?' 배치 '+b+'g에 맞춰 조금 옮겼습니다.':''} 크랙 온도는 내 기계 값을 씁니다.`,'참고 기록',...(b!==100?['추정']:[]));
   add('발달',mmss(dev)+' · '+(dev/total*100).toFixed(1)+'%',(p.dk?'참고 기록은 이만큼 어둡지 않아 라오 기준을 늘려 잡았습니다.':p===R?`기록의 발달 ${mmss(dv)}을 따랐습니다.`:`기록(${R.n}에 가까움)의 크랙 뒤 속도로 ${p.n}까지 이어 계산했습니다.`)+(slow?' RoR이 계속 줄어들도록 시간을 늘렸습니다.':'')+(dev/total<.1995?' 라오 권장 20~25%보다 짧으니 풋내가 나면 라오 기준과 비교하세요.':''),...(p.dk?[]:['참고 기록']),...(p===R&&!slow?[]:['추정']));
   add('총 시간',mmss(total),`기록의 총 시간은 ${mmss(ref.d)}입니다.`,'참고 기록');
@@ -176,13 +178,13 @@ function calc(pid,tw=S.tw,I=S.inp){
   let s=465;const w=[];const B=(d,t)=>{if(d){s+=d;w.push(t+' '+sg(d)+'초')}};
   B(dc===0?15:0,'밀도가 낮아 천천히');B(gentle?20:0,'크랙 전 가속을 줄이려고');B(mo>12?15:0,'수분 증발에 시간 필요');B(Math.round((b-100)/5),'배치 무게');
   const lim=(p.dk?11.5:11)*(1-p.dtr);fc=Math.min(s/60,lim);dev=fc/(1-p.dtr)-fc;end=p.dk?SC+p.sc:FC+p.up-(fruit?1:0);
-  fc+=tw.fc/60;dev+=tw.dev/60;end+=tw.end;total=fc+dev;
+  fc+=tw.fc/60;dev+=tw.dev/60;end+=tw.end;keep1();total=fc+dev;
   add('1차 크랙',mmss(fc)+' / '+FC+'°C',(p.dk?'어두운 포인트라 크랙이 전체의 73~74% 지점에 옵니다. ':'크랙은 전체의 75~80% 지점에 오게 합니다. ')+(w.length?w.join(', ')+'.':'')+' 크랙 온도는 기계마다 다르니 내 기계 값으로 바꾸세요.','책','추정');
   add('발달',mmss(dev)+' · '+(dev/total*100).toFixed(1)+'%',p.dk?'라오의 20~25%보다 조금 깁니다. 2차 크랙 근처까지 RoR을 낮추며 가려는 시작값입니다.':'라오 권장 20~25% 안에서 '+p.n+'에 맞췄습니다.',p.dk?'추정':'책');
   add('총 시간',mmss(total),'샘플 로스팅 9~11분, SCA 커핑용 8~12분 범위.','책','SCA');
  }else{
   const R=gentle?[45,206,6.5,'장기발효: 발달 45초, 206°C']:dc===0?(pr==='natural'?[65,209.5,6.75,'저밀도 내추럴: 60~70초, 209~210°C']:[65,209.5,6.5,'저밀도 워시드: 60~70초, 209~210°C']):pr==='natural'?[47,207.5,6.25,'고밀도 내추럴: 45~50초, 207~208°C']:pr==='honey'?[50,206.5,6.25,'허니: 발달 약 50초']:[52,206.5,6,'고밀도 워시드: 50~55초, 206~207°C'];
-  fc=R[2]-R[0]/60+(tw.fc+(b-100)/10)/60;dev=(R[0]+p.ds+tw.dev)/60;end=(p.dk?SC+p.sc:R[1]+p.de+(FC-196))+tw.end;total=fc+dev;
+  dev=(R[0]+p.ds)/60;fc=Math.min(R[2]-R[0]/60+(b-100)/600,8-dev)+tw.fc/60;dev+=tw.dev/60;end=(p.dk?SC+p.sc:R[1]+p.de+(FC-196))+tw.end;keep1();total=fc+dev;
   add('1차 크랙',mmss(fc)+' / '+FC+'°C','사례의 총 시간에서 발달 시간을 뺀 값입니다. 사례에 크랙 온도는 없습니다.','추정');
   add('발달',mmss(dev)+' · '+(dev/total*100).toFixed(1)+'%',R[3]+'. 이 포인트에 더한 '+sg(p.ds)+'초는 추정입니다.'+(p.dk?' 사례에는 이만큼 어두운 로스트가 없습니다.':' 라오의 20~25%보다 짧습니다.'),'ROEST','추정');
   add('총 시간',mmss(total),'ROEST 권장 5~7분, 길어도 8분. 사례에 총 시간이 없는 생두(허니, 발효, 저밀도 워시드)는 추정입니다.','ROEST',...(gentle||pr==='honey'||(dc===0&&pr!=='natural')?['추정']:[]));
@@ -197,15 +199,16 @@ function calc(pid,tw=S.tw,I=S.inp){
  let ye=tpT;while(bt(ye)<160&&ye<fc)ye+=1/60;
  const dt=dev/total*100;
  if(r0<=r1||r1<=0)W.push('RoR이 줄어들지 않는 설정입니다. 배출 온도를 낮추거나 발달 시간을 늘리세요.');
- if(rao&&(dt<19.95||dt>(p.dk?28:25.05)))W.push('발달 비율 '+dt.toFixed(1)+'%: 라오 권장 20~25%를 벗어났습니다. 실험으로만 쓰세요.');
- if(rao&&(total<9||total>(p.dk?11.55:11.02)))W.push('총 시간이 샘플 로스팅 9~11분을 벗어났습니다.');
+ const tk=Object.values(tw).some(Boolean)?N:W;
+ if(rao&&(dt<19.95||dt>(p.dk?28:25.05)))tk.push('발달 비율 '+dt.toFixed(1)+'%: 라오 권장 20~25%를 벗어났습니다. 실험으로만 쓰세요.');
+ if(rao&&(total<9||total>(p.dk?11.55:11.02)))tk.push('총 시간이 샘플 로스팅 9~11분을 벗어났습니다.');
  if(ref&&dt<10)N.push('발달 비율 '+dt.toFixed(1)+'%: 덜 익을 수 있습니다. 풋내나 짭짤함이 나면 더 어두운 포인트나 라오 기준을 쓰세요.');
- if(ref&&total>12.05)W.push('총 시간이 샘플 로스팅 권장 8~12분을 넘습니다.');
+ if(ref&&total>12.05)tk.push('총 시간이 샘플 로스팅 권장 8~12분을 넘습니다.');
  if(S.mode==='ref'&&!ref)N.push(I.country==='블렌드'?'미리 섞은 블렌드는 공개 기록과 비교할 수 없어 라오 기준으로 계산했습니다.':'맞는 참고 기록이 없어 라오 기준으로 계산했습니다.');
- if(!rao&&!ref&&total>8)W.push('ROEST 권장 최대 8분을 넘습니다.');
+ if(!rao&&!ref&&total>8)tk.push('ROEST 권장 최대 8분을 넘습니다.');
  if(p.dk)N.push('연기가 많이 나고 색이 빠르게 어두워집니다. 기계 최고 온도와 채프를 먼저 확인하고 자리를 비우지 마세요.');
  if(mo>12)N.push('수분 12% 초과: 곰팡이·젖은 풀 냄새가 없는지 먼저 확인하세요.');else if(mo&&(mo<10.5||mo>11.5))N.push('수분이 이상 범위 10.5~11.5% 밖입니다.');
- if(num(I.batch,100)!==b)W.push('배치는 50~200g 안에서 계산합니다.');
+ if(num(I.batch,100)!==b)N.push('배치는 50~200g 안에서 계산합니다.');
  return{p,SC,ch,tpT,tpB,fc,FC,dev,end,total,dt,bt,ror,ye,why,W,N,dc,dn,r0,r1,fanT:total*2/3,b}
 }
 const base=()=>calc(S.pt,T0()),touched=()=>Object.values(S.tw).some(Boolean);
@@ -306,7 +309,7 @@ function render(){
 }
 // ---- 자가검증
 const LIM={alt:['고도',100,3000,'m'],dens:['밀도',500,900,'g/L'],moist:['수분',6,16,'%'],batch:['배치',50,200,'g'],fcbt:['1차 크랙 온도',180,215,'°C'],scbt:['2차 크랙 온도',205,245,'°C'],screen:['스크린',10,20,'']};
-function badInput(I){const B=[];for(const k in LIM){const v=String(I[k]??'').trim(),[n,a,b,u]=LIM[k];if(!v){if(k==='batch'||k==='fcbt')B.push(n+'이 비어 있어 기본값으로 계산했습니다.');continue}const x=Number(v);if(!(x>=a&&x<=b))B.push(`${n} ${v}${u}: ${a}~${b}${u} 범위를 벗어났습니다.`)}
+function badInput(I){const B=[];for(const k in LIM){const v=String(I[k]??'').trim(),[n,a,b,u]=LIM[k];if(!v)continue;const x=Number(v);if(!(x>=a&&x<=b))B.push(`${n} ${v}${u}: ${a}~${b}${u} 범위를 벗어났습니다.`)}
  if(num(I.scbt,0)&&num(I.scbt,0)<num(I.fcbt,196)+15)B.push('2차 크랙 온도가 1차 크랙과 너무 가깝거나 낮습니다.');return B}
 function badCurve(c){const B=[],nums=[c.ch,c.tpT,c.tpB,c.fc,c.FC,c.dev,c.end,c.total];if(!nums.every(Number.isFinite))return['계산값에 숫자가 아닌 값이 있습니다.'];
  if(!(0<c.tpT&&c.tpT<c.ye&&c.ye<c.fc&&c.fc<c.total))B.push('터닝포인트, 황변, 1차 크랙, 배출의 순서가 맞지 않습니다.');
@@ -321,8 +324,9 @@ function checks(c){if(!ready2())return[['생두 입력',[]]];const L=live(),bl=S
  return[['입력값',L.flatMap((b,i)=>badInput(b.inp).map(x=>tag(b,i)+x))],['곡선 계산',cv],['로스팅 기준',blendPost()?L.flatMap((b,i)=>calc(ptOf(b,b.inp),b.tw,b.inp).W.map(x=>tag(b,i)+x)):c.W],['찾은 정보',L.flatMap(badInfo)],...(bl?[['블렌드 비율',[...(Math.abs(sum-100)>.05?[`합이 ${+sum.toFixed(1)}%입니다.`]:[]),...(L.some(b=>!(num(b.pct,0)>0))?['비율이 0%이거나 비어 있는 생두가 있습니다.']:[])]]]:[]),['화면 오류',crash?[crash]:[]]]}
 function chkView(c){const K=checks(c),n=K.reduce((a,k)=>a+k[1].length,0);$('chk').className=n?'bad':'';$('chks').textContent=n?`자가검증: 확인할 점 ${n}건`:`자가검증: ${K.length}개 항목 이상 없음`;
  $('chkl').innerHTML=K.map(([t,b])=>b.length?b.map(x=>`<p class="no">${t}: ${esc(x)}</p>`).join(''):`<p>${t}: 이상 없음</p>`).join('')}
-addEventListener('error',e=>{crash=String(e.message||'알 수 없는 오류').slice(0,160);try{chkView(calc(S.pt))}catch{$('chk').className='bad';$('chks').textContent='자가검증: 화면 오류 1건'}});
-addEventListener('unhandledrejection',e=>{crash=String(e.reason?.message||e.reason?.code||'응답 오류').slice(0,160);try{chkView(calc(S.pt))}catch{}});
+addEventListener('input',()=>crash='',true);addEventListener('click',()=>crash='',true);
+addEventListener('error',e=>{if(!e.error||/extension:/.test((e.filename||'')+(e.error.stack||'')))return;crash=String(e.message||'알 수 없는 오류').slice(0,160);try{chkView(calc(S.pt))}catch{$('chk').className='bad';$('chks').textContent='자가검증: 화면 오류 1건'}});
+addEventListener('unhandledrejection',e=>{if(/extension:/.test(e.reason?.stack||''))return;crash=String(e.reason?.message||e.reason?.code||'응답 오류').slice(0,160);try{chkView(calc(S.pt))}catch{}});
 const FK={washed:1,wet:3,decaf:1,honey:2.5,natural:4,ferm:5};
 const blendPost=()=>S.kind==='blend'&&S.bm==='post';
 function barsOf(I,pi){const o=org(I),f=FK[I.proc],hi=num(I.alt,0)>=1800?.5:0;return[['산미',o[2]+hi+[.5,.25,-.25,-1,-2,-3][pi]],['단맛',[2.5,3.5,4,3.5,3,2][pi]],['바디',o[3]+[-.75,-.25,.25,1,1.5,1][pi]+(f>=4?.5:0)],['쓴맛',[1,1.5,2,3,4,5][pi]],['가공 향',f-[0,0,.5,1,1.75,2.5][pi]]].map(([n,v])=>[n,clamp(v,1,5)])}
